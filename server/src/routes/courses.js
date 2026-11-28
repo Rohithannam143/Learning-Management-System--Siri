@@ -64,4 +64,26 @@ router.get("/:id/enrollment",authenticate,asyncHandler(async(req,res)=>{
  const enrollment=await Enrollment.findOne({course:req.params.id,student:req.user.id});
  res.json({enrolled:Boolean(enrollment),enrollment});
 }));
+
+router.post("/:id/lessons",authenticate,authorize("instructor","admin"),asyncHandler(async(req,res)=>{
+ const course=await Course.findById(req.params.id);if(!course)return res.status(404).json({message:"Course not found"});
+ if(req.user.role!=="admin"&&String(course.instructor)!==req.user.id)return res.status(403).json({message:"Not your course"});
+ const parsed=z.object({title:z.string().min(2).max(140),description:z.string().max(2000).optional(),videoUrl:z.string().url().or(z.literal("")).optional(),durationMinutes:z.number().min(0).max(1000).optional(),isPreview:z.boolean().optional()}).safeParse(req.body);
+ if(!parsed.success)return res.status(400).json({message:"Invalid lesson details",errors:parsed.error.flatten().fieldErrors});
+ course.lessons.push({...parsed.data,order:course.lessons.length+1});await course.save();
+ res.status(201).json({lessons:course.lessons});
+}));
+router.patch("/:id/lessons/:lessonId",authenticate,authorize("instructor","admin"),asyncHandler(async(req,res)=>{
+ const course=await Course.findById(req.params.id);if(!course)return res.status(404).json({message:"Course not found"});
+ if(req.user.role!=="admin"&&String(course.instructor)!==req.user.id)return res.status(403).json({message:"Not your course"});
+ const lesson=course.lessons.id(req.params.lessonId);if(!lesson)return res.status(404).json({message:"Lesson not found"});
+ const allowed=["title","description","videoUrl","durationMinutes","order","isPreview"];for(const key of allowed)if(req.body[key]!==undefined)lesson[key]=req.body[key];
+ await course.save();res.json({lesson});
+}));
+router.delete("/:id/lessons/:lessonId",authenticate,authorize("instructor","admin"),asyncHandler(async(req,res)=>{
+ const course=await Course.findById(req.params.id);if(!course)return res.status(404).json({message:"Course not found"});
+ if(req.user.role!=="admin"&&String(course.instructor)!==req.user.id)return res.status(403).json({message:"Not your course"});
+ const lesson=course.lessons.id(req.params.lessonId);if(!lesson)return res.status(404).json({message:"Lesson not found"});
+ lesson.deleteOne();course.lessons.forEach((item,index)=>{item.order=index+1;});await course.save();res.json({lessons:course.lessons});
+}));
 export default router;
