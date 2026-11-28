@@ -5,30 +5,15 @@ import {z} from "zod";
 import User from "../models/User.js";
 import {authenticate} from "../middleware/auth.js";
 import {asyncHandler} from "../utils/asyncHandler.js";
-import {getFirebaseAdminAuth} from "../config/firebase.js";
 
 const router=Router();
 const registerSchema=z.object({name:z.string().trim().min(2).max(80),email:z.string().email().max(160),password:z.string().min(8).max(72)});
 const loginSchema=z.object({email:z.string().email(),password:z.string().min(8).max(72)});
 const profileSchema=z.object({name:z.string().trim().min(2).max(80),bio:z.string().trim().max(500).optional(),avatarUrl:z.string().trim().max(500).url().or(z.literal("")).optional()});
-const issueToken=user=>jwt.sign({sub:user.id,role:user.role},process.env.JWT_SECRET,{expiresIn:process.env.JWT_EXPIRES_IN||"1d"});
-
-router.post("/firebase/session",asyncHandler(async(req,res)=>{
- const parsed=z.object({idToken:z.string().min(20),name:z.string().trim().min(2).max(80).optional()}).safeParse(req.body);
- if(!parsed.success)return res.status(400).json({message:"A valid Firebase ID token is required"});
- const decoded=await getFirebaseAdminAuth().verifyIdToken(parsed.data.idToken);
- if(!decoded.email||!decoded.email_verified)return res.status(403).json({message:"Verify your email address before continuing"});
- let user=await User.findOne({$or:[{firebaseUid:decoded.uid},{email:decoded.email.toLowerCase()}]});
- if(user){
-  if(user.status!=="active")return res.status(403).json({message:"Your account is not active"});
-  user.firebaseUid=decoded.uid;
-  if(parsed.data.name&&!user.name)user.name=parsed.data.name;
-  await user.save();
- }else{
-  user=await User.create({name:parsed.data.name||decoded.name||decoded.email.split("@")[0],email:decoded.email.toLowerCase(),firebaseUid:decoded.uid,role:"student",status:"active"});
- }
- res.json({user:user.toSafeJSON()});
-}));
+function issueToken(user){
+ if(!process.env.JWT_SECRET||process.env.JWT_SECRET.length<32)throw new Error("JWT_SECRET must contain at least 32 characters");
+ return jwt.sign({sub:user.id},process.env.JWT_SECRET,{algorithm:"HS256",expiresIn:process.env.JWT_EXPIRES_IN||"1d",issuer:"edusphere-lms",audience:"edusphere-client"});
+}
 
 router.post("/register",asyncHandler(async(req,res)=>{
  const parsed=registerSchema.safeParse(req.body);
@@ -36,7 +21,7 @@ router.post("/register",asyncHandler(async(req,res)=>{
  const {name,email,password}=parsed.data;
  if(await User.exists({email:email.toLowerCase()}))return res.status(409).json({message:"An account with this email already exists"});
  const passwordHash=await bcrypt.hash(password,Number(process.env.BCRYPT_ROUNDS)||12);
- const user=await User.create({name,email,passwordHash,role:"student"});
+ const user=await User.create({name,email,passwordHash,role:"student",status:"active"});
  res.status(201).json({token:issueToken(user),user:user.toSafeJSON()});
 }));
 router.post("/login",asyncHandler(async(req,res)=>{
