@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen, Clock3, Code2, Database, LineChart, Cloud } from "lucide-react";
 import type { Course } from "../types";
+import {Link} from "react-router-dom";
 
 interface CourseCardProps {
   course: Course;
@@ -29,7 +30,7 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
             <h3>{course.title}</h3>
             <p>By {course.instructor}</p>
           </div>
-          <button className="subtle-icon-button" type="button" aria-label={`More options for ${course.title}`} disabled>
+          <Link className="subtle-icon-button" to={"/course/"+course.id} aria-label={"Open "+course.title}>
             <ArrowUpRight size={17} />
           </button>
         </div>
@@ -46,7 +47,7 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
             </div>
           </div>
         ) : (
-          <button className="text-action" type="button" disabled>View course <ArrowUpRight size={15} /></button>
+          <Link className="text-action" to={"/course/"+course.id}>{enrolled ? "Open course" : "View course"} <ArrowUpRight size={15} /></Link>
         )}
       </div>
     </article>
