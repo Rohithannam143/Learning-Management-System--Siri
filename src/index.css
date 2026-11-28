@@ -242,3 +242,5 @@ textarea.plain-field{resize:vertical;line-height:1.6}
 .quiz-option input[type="radio"]{accent-color:#7257d8}
 .quiz-option input:not([type="radio"]){flex:1;min-width:0}
 .quiz-question .form-field{display:block;margin:12px 0}
+
+.form-success{margin:0;padding:10px 12px;color:#18794e;border:1px solid #b7e4cd;border-radius:9px;background:#effaf3;font-size:11px;line-height:1.5}
