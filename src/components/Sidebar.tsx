@@ -1,101 +1,12 @@
-import {
-  BookOpen,
-  CalendarDays,
-  ChartNoAxesCombined,
-  CircleHelp,
-  LayoutDashboard,
-  LibraryBig,
-  LogOut,
-  Settings,
-  UserRound,
-} from "lucide-react";
-import { NavLink } from "react-router-dom";
+import {BookOpen,CalendarDays,ChartNoAxesCombined,CircleHelp,LayoutDashboard,LibraryBig,LogOut,Settings,UserRound,Users,ShieldCheck,PlusCircle} from "lucide-react";
+import {NavLink} from "react-router-dom";
 import Brand from "./Brand";
-
-interface SidebarProps {
-  open: boolean;
-  onClose: () => void;
-}
-
-const learningLinks = [
-  { label: "Overview", to: "/dashboard", icon: LayoutDashboard },
-  { label: "My courses", to: "/courses", icon: BookOpen },
-  { label: "Course catalogue", to: "/catalogue", icon: LibraryBig },
-  { label: "Learning calendar", to: "/calendar", icon: CalendarDays },
-  { label: "My progress", to: "/progress", icon: ChartNoAxesCombined },
-];
-
-const accountLinks = [
-  { label: "My profile", to: "/profile", icon: UserRound },
-  { label: "Settings", to: "/settings", icon: Settings },
-  { label: "Help & support", to: "/help", icon: CircleHelp },
-];
-
-export default function Sidebar({ open, onClose }: SidebarProps) {
-  return (
-    <>
-      <button
-        className={`sidebar-scrim ${open ? "is-visible" : ""}`}
-        aria-label="Close navigation"
-        onClick={onClose}
-      />
-      <aside className={`app-sidebar ${open ? "is-open" : ""}`}>
-        <div className="sidebar-brand">
-          <Brand />
-        </div>
-
-        <div className="sidebar-section">
-          <p className="sidebar-label">LEARNING</p>
-          <nav className="sidebar-nav" aria-label="Learning navigation">
-            {learningLinks.map(({ label, to, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                onClick={onClose}
-                className={({ isActive }) =>
-                  `sidebar-link ${isActive ? "active" : ""}`
-                }
-              >
-                <Icon size={18} />
-                <span>{label}</span>
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-
-        <div className="sidebar-section">
-          <p className="sidebar-label">ACCOUNT</p>
-          <nav className="sidebar-nav" aria-label="Account navigation">
-            {accountLinks.map(({ label, to, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                onClick={onClose}
-                className={({ isActive }) =>
-                  `sidebar-link ${isActive ? "active" : ""}`
-                }
-              >
-                <Icon size={18} />
-                <span>{label}</span>
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-
-        <div className="sidebar-bottom">
-          <div className="help-card">
-            <span className="help-card-icon"><CircleHelp size={18} /></span>
-            <strong>Need a hand?</strong>
-            <p>Visit our help centre for learning support.</p>
-            <a href="mailto:support@edusphere.example">Contact support</a>
-          </div>
-          <button className="sidebar-link logout-button" type="button" disabled>
-            <LogOut size={18} />
-            <span>Sign out</span>
-          </button>
-          <p className="sidebar-version">EduSphere LMS · v0.1.0</p>
-        </div>
-      </aside>
-    </>
-  );
+import {useAuth} from "../auth/AuthContext";
+interface SidebarProps{open:boolean;onClose:()=>void;}
+export default function Sidebar({open,onClose}:SidebarProps){
+ const {user,logout}=useAuth();
+ const links=user?.role==="admin"?[{label:"Admin overview",to:"/admin",icon:ShieldCheck},{label:"Manage users",to:"/admin/users",icon:Users},{label:"Moderate courses",to:"/admin/courses",icon:BookOpen}]:user?.role==="instructor"?[{label:"Teaching overview",to:"/instructor",icon:LayoutDashboard},{label:"My courses",to:"/instructor/courses",icon:BookOpen},{label:"Create course",to:"/instructor/courses/new",icon:PlusCircle}]:[{label:"Overview",to:"/dashboard",icon:LayoutDashboard},{label:"My courses",to:"/courses",icon:BookOpen},{label:"Course catalogue",to:"/catalogue",icon:LibraryBig},{label:"Learning calendar",to:"/calendar",icon:CalendarDays},{label:"My progress",to:"/progress",icon:ChartNoAxesCombined}];
+ const account=[{label:"My profile",to:"/profile",icon:UserRound},{label:"Settings",to:"/settings",icon:Settings},{label:"Help & support",to:"/help",icon:CircleHelp}];
+ const nav=(items:typeof links)=>items.map(({label,to,icon:Icon})=><NavLink key={to} to={to} onClick={onClose} className={({isActive})=>`sidebar-link ${isActive?"active":""}`}><Icon size={18}/><span>{label}</span></NavLink>);
+ return <><button className={`sidebar-scrim ${open?"is-visible":""}`} aria-label="Close navigation" onClick={onClose}/><aside className={`app-sidebar ${open?"is-open":""}`}><div className="sidebar-brand"><Brand/></div><div className="sidebar-section"><p className="sidebar-label">{user?.role==="student"?"LEARNING":user?.role==="admin"?"ADMINISTRATION":"TEACHING"}</p><nav className="sidebar-nav" aria-label="Main navigation">{nav(links)}</nav></div><div className="sidebar-section"><p className="sidebar-label">ACCOUNT</p><nav className="sidebar-nav" aria-label="Account navigation">{nav(account)}</nav></div><div className="sidebar-bottom"><div className="help-card"><span className="help-card-icon"><CircleHelp size={18}/></span><strong>Need a hand?</strong><p>Visit our help centre for learning support.</p><a href="mailto:support@edusphere.example">Contact support</a></div><button className="sidebar-link" type="button" onClick={logout}><LogOut size={18}/><span>Sign out</span></button><p className="sidebar-version">EduSphere LMS · v0.2.0</p></div></aside></>;
 }
