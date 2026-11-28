@@ -9,7 +9,7 @@ export default function CoursesPage(){
  const [query,setQuery]=useState("");const [category,setCategory]=useState("All courses");
  const [courses,setCourses]=useState<Course[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");
  useEffect(()=>{const params=new URLSearchParams();if(query.trim())params.set("q",query.trim());if(category!=="All courses")params.set("category",category);
- const controller=new AbortController();setLoading(true);api<{items:ApiCourse[]}>(`/courses?${params.toString()}`,{signal:controller.signal}).then(r=>setCourses(r.items.map(c=>({id:c._id,title:c.title,category:c.category,instructor:c.instructor?.name||"EduSphere instructor",description:c.description,lessons:c.lessons.length,duration:"Self-paced",level:c.level,accent:"violet",icon:"code"}))).catch(e=>{if(e.name!=="AbortError")setError(e.message);}).finally(()=>setLoading(false));
+ const controller=new AbortController();setLoading(true);api<{items:ApiCourse[]}>(`/courses?${params.toString()}`,{signal:controller.signal}).then(r=>setCourses(r.items.map(c=>({id:c._id,title:c.title,category:c.category,instructor:c.instructor?.name||"EduSphere instructor",description:c.description,lessons:c.lessons.length,duration:"Self-paced",level:c.level,accent:"violet" as const,icon:"code" as const}))).catch(e=>{if(e.name!=="AbortError")setError(e.message);}).finally(()=>setLoading(false));
  return ()=>controller.abort();
  },[query,category]);
  const visibleCourses=useMemo(()=>courses,[courses]);
