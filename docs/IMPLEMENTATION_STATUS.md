@@ -4,8 +4,8 @@
 
 - Responsive React/TypeScript frontend with public landing, student, instructor and administrator views.
 - JWT login and student registration connected to the Express API.
-- MongoDB models for users, courses, enrollments, assignments and submissions.
-- Password hashing, role checks, request validation, security headers and auth rate limiting.
+- MongoDB models for users, courses, enrollments, assignments, submissions, quizzes and quiz attempts.
+- Password hashing, profile editing, password changes with current-password verification, role checks, request validation, security headers and auth rate limiting.
 - Published course catalogue, enrollment, lesson completion and live student progress.
 - Instructor course creation, lesson authoring, publishing and learner roster API.
 - Assignment authoring, learner submissions and instructor grading API.
@@ -21,11 +21,12 @@
 - [ ] Create the initial administrator using the seed script.
 - [ ] Set the production frontend origin in the API's CLIENT_URL.
 - [ ] Set VITE_API_URL to the deployed API URL before building the frontend.
-- [ ] Deploy the API and frontend; verify /api/health and authentication.
+- [ ] Deploy the API and frontend; verify /api/health and authentication against the production database.
 - [ ] Review dependency audit findings and update vulnerable packages.
 - [ ] Configure backups, HTTPS, monitoring, email delivery and privacy/legal pages.
+- [ ] Configure an email provider before enabling email verification and password-reset flows.
 - [ ] Complete browser/device QA and user acceptance testing.
 
-## Planned extensions
+## Remaining product work
 
-Payment integration, hosted media/file storage, email verification, password recovery, downloadable PDF certificates, detailed profile/settings screens and richer analytics remain outside this implementation milestone.
+Payment integration, hosted media/file storage, email verification, email-based password recovery, downloadable PDF certificates, detailed learning calendar and help/support content remain outstanding.
