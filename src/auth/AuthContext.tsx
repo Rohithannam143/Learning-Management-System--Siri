@@ -1,13 +1,12 @@
 import {createContext,useContext,useEffect,useMemo,useState,type ReactNode} from "react";
-import {onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,updateProfile} from "firebase/auth";
-import {api,getToken,setToken} from "../lib/api";
-import {firebaseAuth,firebaseConfigured} from "../lib/firebase";
+import {onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,updateProfile,type User as FirebaseUser} from "firebase/auth";
+import {api,setToken} from "../lib/api";
+import {firebaseAuth} from "../lib/firebase";
 
 export interface SessionUser{id:string;_id?:string;name:string;email:string;role:"student"|"instructor"|"admin";status:string;}
 interface AuthContextValue{user:SessionUser|null;loading:boolean;login:(email:string,password:string)=>Promise<void>;register:(name:string,email:string,password:string)=>Promise<void>;logout:()=>void;resetPassword:(email:string)=>Promise<void>;}
 const AuthContext=createContext<AuthContextValue|null>(null);
-
-async function syncFirebaseSession(firebaseUser:import("firebase/auth").User){
+async function syncFirebaseSession(firebaseUser:FirebaseUser){
  const token=await firebaseUser.getIdToken(true);setToken(token);
  const result=await api<{user:SessionUser}>("/auth/firebase/session",{method:"POST",body:JSON.stringify({idToken:token,name:firebaseUser.displayName||undefined})});
  return result.user;
