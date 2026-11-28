@@ -9,6 +9,8 @@
 - Published course catalogue, enrollment, lesson completion and live student progress.
 - Instructor course creation, lesson authoring, publishing and learner roster API.
 - Assignment authoring, learner submissions and instructor grading API.
+- Quiz authoring API with draft/published states, server-side answer validation and scoring, and instructor attempt reports.
+- Student quiz catalogue and interactive quiz attempts with server-calculated results.
 - Admin overview, user/role/status controls, course moderation and reports API.
 - MySQL reference schema, Dockerfile, Render blueprint and Vercel SPA routing.
 - GitHub Actions workflow for frontend build/tests and backend tests.
@@ -26,4 +28,4 @@
 
 ## Planned extensions
 
-Payment integration, hosted media/file storage, quizzes, email verification, password recovery, downloadable PDF certificates, detailed profile/settings screens and richer analytics are not included in this implementation milestone.
+Payment integration, hosted media/file storage, email verification, password recovery, downloadable PDF certificates, detailed profile/settings screens and richer analytics remain outside this implementation milestone.
