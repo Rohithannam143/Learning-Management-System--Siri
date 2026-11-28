@@ -12,7 +12,7 @@ A role-based Online Learning Management System built to align with the SparkIIT 
 | Frontend testing | Vitest and React Testing Library |
 | Backend | Node.js and Express.js REST APIs |
 | Main database | MongoDB with Mongoose |
-| Relational database | MySQL schema, relationships, joins and normalization reference |
+| Relational database | MySQL schema, relationships, joins, aggregation and normalization reference |
 | Authentication | JSON Web Tokens (JWT) |
 | Password security | bcryptjs password hashing |
 | Authorization | Student, instructor and administrator roles with custom Express middleware |
