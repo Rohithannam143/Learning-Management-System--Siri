@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.js";
 import courseRoutes from "./routes/courses.js";
 import enrollmentRoutes from "./routes/enrollments.js";
 import adminRoutes from "./routes/admin.js";
+import instructorRoutes from "./routes/instructor.js";
 import {notFound,errorHandler} from "./middleware/errors.js";
 
 const app=express();
@@ -19,5 +20,6 @@ app.use("/api/auth",rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:"dra
 app.use("/api/courses",courseRoutes);
 app.use("/api/enrollments",enrollmentRoutes);
 app.use("/api/admin",adminRoutes);
+app.use("/api/instructor",instructorRoutes);
 app.use(notFound);app.use(errorHandler);
 export default app;
