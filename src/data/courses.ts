@@ -1,0 +1,63 @@
+import type { Course } from "../types";
+
+export const courses: Course[] = [
+  {
+    id: "react-foundations",
+    title: "React.js Complete Guide",
+    category: "Web Development",
+    instructor: "Ananya Rao",
+    description: "Build modern interfaces with components, hooks and practical projects.",
+    lessons: 32,
+    duration: "12h 30m",
+    level: "Beginner",
+    progress: 68,
+    accent: "violet",
+    icon: "code",
+  },
+  {
+    id: "node-backend",
+    title: "Node.js Backend Development",
+    category: "Backend Development",
+    instructor: "Vikram Mehta",
+    description: "Create REST APIs and server-side applications with Node.js and Express.",
+    lessons: 28,
+    duration: "10h 15m",
+    level: "Intermediate",
+    progress: 45,
+    accent: "mint",
+    icon: "cloud",
+  },
+  {
+    id: "database-design",
+    title: "Database Design Essentials",
+    category: "Database Management",
+    instructor: "Sana Khan",
+    description: "Understand relational modelling, SQL queries and practical database design.",
+    lessons: 24,
+    duration: "9h 40m",
+    level: "Beginner",
+    progress: 80,
+    accent: "blue",
+    icon: "database",
+  },
+  {
+    id: "python-data",
+    title: "Python for Data Science",
+    category: "Data Science",
+    instructor: "Arjun Reddy",
+    description: "Explore Python foundations and turn data into useful insights.",
+    lessons: 40,
+    duration: "18h 20m",
+    level: "Intermediate",
+    accent: "amber",
+    icon: "chart",
+  },
+];
+
+export const categories = [
+  "All courses",
+  "Web Development",
+  "Backend Development",
+  "Database Management",
+  "Data Science",
+];
