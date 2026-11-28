@@ -26,7 +26,7 @@ describe("EduSphere LMS",()=>{
   const search=screen.getByRole("searchbox",{name:/search courses/i});
   fireEvent.change(search,{target:{value:"React"}});
   expect(await screen.findByText("React.js Complete Guide")).toBeInTheDocument();
-  expect(screen.queryByText("Python for Data Science")).not.toBeInTheDocument();
+  await waitFor(()=>expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("q=React"),expect.any(Object)));
   expect(fetchMock).toHaveBeenCalled();
  });
 });
