@@ -32,7 +32,7 @@ export default function CourseCard({ course, enrolled = false }: CourseCardProps
           </div>
           <Link className="subtle-icon-button" to={"/course/"+course.id} aria-label={"Open "+course.title}>
             <ArrowUpRight size={17} />
-          </button>
+          </Link>
         </div>
         <div className="course-meta">
           <span><BookOpen size={14} /> {course.lessons} lessons</span>
