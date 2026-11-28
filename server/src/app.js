@@ -7,6 +7,8 @@ import courseRoutes from "./routes/courses.js";
 import enrollmentRoutes from "./routes/enrollments.js";
 import adminRoutes from "./routes/admin.js";
 import instructorRoutes from "./routes/instructor.js";
+import assignmentRoutes from "./routes/assignments.js";
+import certificateRoutes from "./routes/certificates.js";
 import {notFound,errorHandler} from "./middleware/errors.js";
 
 const app=express();
@@ -21,5 +23,7 @@ app.use("/api/courses",courseRoutes);
 app.use("/api/enrollments",enrollmentRoutes);
 app.use("/api/admin",adminRoutes);
 app.use("/api/instructor",instructorRoutes);
+app.use("/api/assignments",assignmentRoutes);
+app.use("/api/certificates",certificateRoutes);
 app.use(notFound);app.use(errorHandler);
 export default app;
