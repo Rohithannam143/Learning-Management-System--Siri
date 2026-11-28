@@ -234,3 +234,11 @@ textarea.plain-field{resize:vertical;line-height:1.6}
 .lesson-list{margin:20px 0;border-top:1px solid var(--line)}
 .editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .course-editor .side-panel-heading{margin-top:18px}
+
+
+.quiz-question{border:1px solid var(--line,#e6e3ef);border-radius:16px;padding:20px;margin:18px 0;min-width:0}
+.quiz-question legend{font-weight:700;padding:0 8px}
+.quiz-option{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(120,100,180,.06);margin:8px 0}
+.quiz-option input[type="radio"]{accent-color:#7257d8}
+.quiz-option input:not([type="radio"]){flex:1;min-width:0}
+.quiz-question .form-field{display:block;margin:12px 0}
