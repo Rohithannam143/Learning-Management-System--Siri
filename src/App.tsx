@@ -11,13 +11,15 @@ import InstructorDashboard from "./pages/InstructorDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import InstructorCoursesPage from "./pages/InstructorCoursesPage";
 import CourseCreatePage from "./pages/CourseCreatePage";
+import AdminUsersPage from "./pages/AdminUsersPage";
+import AdminCoursesPage from "./pages/AdminCoursesPage";
 function AppRoutes(){
  const {user}=useAuth();
  const home=user?.role==="admin"?"/admin":user?.role==="instructor"?"/instructor":"/dashboard";
  return <Routes><Route path="/" element={<LandingPage/>}/><Route path="/login" element={user?<Navigate to={home} replace/>:<LoginPage/>}/><Route path="/register" element={user?<Navigate to={home} replace/>:<RegisterPage/>}/>
  <Route element={<StudentLayout/>}><Route path="/dashboard" element={user?.role==="student"?<StudentDashboard/>:<Navigate to={home} replace/>}/><Route path="/courses" element={<CoursesPage/>}/><Route path="/catalogue" element={<CoursesPage/>}/><Route path="/calendar" element={<PlaceholderPage/>}/><Route path="/progress" element={<PlaceholderPage/>}/><Route path="/profile" element={<PlaceholderPage/>}/><Route path="/settings" element={<PlaceholderPage/>}/><Route path="/help" element={<PlaceholderPage/>}/>
  <Route path="/instructor" element={user?.role==="instructor"||user?.role==="admin"?<InstructorDashboard/>:<Navigate to={home} replace/>}/><Route path="/instructor/courses" element={user?.role==="instructor"||user?.role==="admin"?<InstructorCoursesPage/>:<Navigate to={home} replace/>}/><Route path="/instructor/courses/new" element={user?.role==="instructor"||user?.role==="admin"?<CourseCreatePage/>:<Navigate to={home} replace/>}/>
- <Route path="/admin" element={user?.role==="admin"?<AdminDashboard/>:<Navigate to={home} replace/>}/>
+ <Route path="/admin" element={user?.role==="admin"?<AdminDashboard/>:<Navigate to={home} replace/>}/><Route path="/admin/users" element={user?.role==="admin"?<AdminUsersPage/>:<Navigate to={home} replace/>}/><Route path="/admin/courses" element={user?.role==="admin"?<AdminCoursesPage/>:<Navigate to={home} replace/>}/>
  </Route><Route path="*" element={<Navigate to={home} replace/>}/></Routes>;
 }
 export default function App(){return <BrowserRouter><AuthProvider><AppRoutes/></AuthProvider></BrowserRouter>;}
