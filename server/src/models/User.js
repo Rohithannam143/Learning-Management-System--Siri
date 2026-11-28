@@ -11,6 +11,6 @@ const userSchema = new mongoose.Schema({
 },{timestamps:true});
 
 userSchema.methods.toSafeJSON=function(){
- const user=this.toObject();delete user.passwordHash;delete user.__v;return user;
+ const user=this.toObject();user.id=this.id;delete user.passwordHash;delete user.__v;return user;
 };
 export default mongoose.model("User",userSchema);
