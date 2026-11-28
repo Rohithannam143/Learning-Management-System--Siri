@@ -27,7 +27,7 @@
 | Node.js and Express | Express API running on Node.js |
 | Course/student management | Courses, enrollments, students and instructor/admin APIs |
 | MongoDB CRUD | Mongoose models and API workflows |
-| MySQL models and SQL | Relational schema in `server/sql/schema.sql` |
+| MySQL models and SQL | Relational schema in `server/sql/schema.sql` and JOIN/aggregation examples in `server/sql/queries.sql` |
 | JWT and bcrypt | Signed JWT access tokens and bcrypt password hashes |
 | Role-based authorization | Database-backed roles and custom Express middleware |
 | dotenv and deployment | Environment templates, Render blueprint and GitHub Pages workflow |
