@@ -24,4 +24,4 @@ function AppRoutes(){
  <Route path="/admin" element={user?.role==="admin"?<AdminDashboard/>:<Navigate to={home} replace/>}/><Route path="/admin/users" element={user?.role==="admin"?<AdminUsersPage/>:<Navigate to={home} replace/>}/><Route path="/admin/courses" element={user?.role==="admin"?<AdminCoursesPage/>:<Navigate to={home} replace/>}/>
  </Route><Route path="*" element={<Navigate to={home} replace/>}/></Routes>;
 }
-export default function App(){return <BrowserRouter><AuthProvider><AppRoutes/></AuthProvider></BrowserRouter>;}
+export default function App(){return <BrowserRouter basename={import.meta.env.BASE_URL}><AuthProvider><AppRoutes/></AuthProvider></BrowserRouter>;}
