@@ -1,49 +1,48 @@
 # Implementation status
 
-## Assessment-aligned implementation
+## Implemented
 
-- Responsive HTML/CSS/Bootstrap 5 frontend built with reusable React and TypeScript components.
-- Student registration and login using Express REST APIs, JWT sessions and bcrypt password hashing.
-- Role-based student, instructor and administrator dashboards with custom authorization middleware.
-- MongoDB/Mongoose data models for users, courses, enrollments, assignments, submissions, quizzes and quiz attempts.
-- Course catalogue, course details, enrollment, lesson completion and student learning progress.
-- Instructor course creation, lesson authoring, publishing and learner roster API.
-- Assignment authoring, learner submissions and instructor grading API.
-- Quiz authoring, draft/published states, server-side answer validation/scoring and instructor attempt reports.
-- Admin overview, user/role/status management, course moderation and reports API.
-- Student progress overview and personalized printable completion certificates (browser print/save-to-PDF).
-- MySQL relational reference schema, Dockerfile, Render blueprint, Vercel SPA routing and GitHub Actions frontend/backend checks.
-- Environment configuration through dotenv and deployment environment variables.
+- Responsive React + TypeScript frontend with Bootstrap 5, reusable components, routing and role-aware student, instructor and administrator workspaces.
+- JWT registration/login, bcrypt password hashing, profile editing, password change and database-backed role authorization.
+- MongoDB/Mongoose models and REST APIs for users, courses, lessons, enrollments, assignments, submissions, quizzes and quiz attempts.
+- Course discovery, course details, enrollment, lesson completion and progress tracking.
+- Instructor course and lesson authoring, publishing, learner roster, assignments, grading, quiz authoring and quiz attempt reports.
+- Administrator overview, user/role/status management, course moderation and aggregate reports.
+- Student certificates with browser print/save-to-PDF.
+- MySQL normalized reference schema and SQL JOIN, GROUP BY, HAVING and aggregation examples.
+- dotenv configuration, Dockerfile, Render blueprint, Vercel SPA routing and GitHub Actions frontend/backend CI.
 
 ## Assessment mapping
 
-| Assessment topic | Project implementation |
+| Assessment topic | Implementation |
 |---|---|
 | HTML, CSS, JavaScript, Bootstrap | Responsive React UI using HTML, CSS, TypeScript/JavaScript and Bootstrap 5 |
-| Reusable React components and props | Component-based frontend and shared layouts |
-| Registration/login forms | JWT-backed registration and login forms |
-| API integration | React API client calling Express REST endpoints |
-| React Testing Library | Testing Library + Vitest tests |
-| Node.js and Express | Express API running on Node.js |
-| Course/student management | Courses, enrollments, students and instructor/admin APIs |
-| MongoDB CRUD | Mongoose models and API workflows |
-| MySQL models and SQL | Relational schema in `server/sql/schema.sql` and JOIN/aggregation examples in `server/sql/queries.sql` |
-| JWT and bcrypt | Signed JWT access tokens and bcrypt password hashes |
-| Role-based authorization | Database-backed roles and custom Express middleware |
-| dotenv and deployment | Environment templates, Render blueprint and GitHub Pages workflow |
- 
-## Deployment checklist
+| Reusable React components and props | Shared component and layout architecture |
+| Registration/login forms | JWT-backed registration and login |
+| API integration | Shared frontend API client connected to Express |
+| React Testing Library | Vitest and Testing Library |
+| Node.js and Express | REST API on Node.js/Express |
+| Course/student management | Course, enrollment, student, instructor and admin APIs |
+| MongoDB CRUD | Mongoose models and REST workflows |
+| MySQL models and SQL | Normalized schema plus JOIN and aggregation examples |
+| JWT and bcrypt | Signed JWTs and bcrypt password hashes |
+| Role-based authorization | Database-backed roles and custom middleware |
+| dotenv and deployment | Environment templates, Render blueprint, GitHub Pages workflow |
 
-- [ ] Create MongoDB Atlas database/user and configure `MONGODB_URI` on Render.
-- [ ] Set a strong generated `JWT_SECRET` on Render and retain it across deploys.
-- [ ] Set Render `CLIENT_URL` to the exact deployed frontend origin.
-- [ ] Set GitHub Actions variable `VITE_API_URL` to the deployed API origin plus `/api`.
-- [ ] Create the initial administrator with the bcrypt seed script.
-- [ ] Deploy the API and frontend; verify `/api/health`, login, role access and CRUD workflows against production.
-- [ ] Review dependency audit findings and update vulnerable packages.
-- [ ] Configure backups, HTTPS, monitoring and privacy/legal pages.
-- [ ] Complete browser/device QA and user acceptance testing.
+## Required production activation
 
-## Remaining product work
+The source code and CI are implemented, but production is **not live-verified** until the repository owner configures external infrastructure:
 
-Payment integration, hosted media/file storage, a detailed learning calendar, help/support content and a server-generated downloadable certificate PDF remain outside the current assessment scope. Certificates currently use the browser print/save-to-PDF flow. Production operation is not verified until cloud credentials are configured and the deployed frontend/API are tested together.
+1. Create a MongoDB Atlas cluster and database user. Add its connection URI as Render `MONGODB_URI`.
+2. Deploy the API using `render.yaml`. Set `CLIENT_URL` to the exact GitHub Pages or Vercel frontend origin. Keep Render's generated `JWT_SECRET` private and persistent.
+3. Set GitHub repository variable `VITE_API_URL` to the deployed API origin ending in `/api`. The Pages workflow now deliberately fails if this variable is missing or is not HTTPS, rather than silently publishing a frontend that calls localhost.
+4. Enable GitHub Pages with GitHub Actions as its source, or deploy the frontend to Vercel. Vite automatically uses the GitHub Pages project subpath only inside GitHub Actions builds and `/` for Vercel/local builds.
+5. Create the first administrator from the server directory using `npm run seed:admin -- "Admin Name" admin@example.com "A-Long-Unique-Password"`.
+6. Verify `/api/health`, student registration/login, instructor/admin role access, course CRUD, enrollments, lessons, quizzes, assignments, grading and certificates against the deployed database.
+7. Configure backups, monitoring, privacy/terms pages and perform browser/device QA.
+
+Never commit or paste database credentials or JWT secrets into source control or chat.
+
+## Deliberate scope limits
+
+Payment processing, hosted video/file storage, email verification and password recovery, and server-generated PDF certificates are not included. The current certificate flow uses browser print/save-to-PDF. These require additional external providers or product decisions and are not prerequisites for the stated core LMS assessment.
