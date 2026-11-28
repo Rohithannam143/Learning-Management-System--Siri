@@ -230,3 +230,7 @@ textarea.plain-field{resize:vertical;line-height:1.6}
 .lesson-copy strong{font-size:12px}
 .lesson-copy small{color:var(--muted);font-size:10px}
 @media(max-width:640px){.lesson-row{align-items:flex-start;flex-wrap:wrap}.lesson-row .button-secondary{margin-left:47px}}
+
+.lesson-list{margin:20px 0;border-top:1px solid var(--line)}
+.editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.course-editor .side-panel-heading{margin-top:18px}
