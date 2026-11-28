@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 
 interface Question { _id: string; prompt: string; options: string[]; }
@@ -7,6 +7,7 @@ interface Quiz { _id: string; title: string; description: string; questions: Que
 interface Result { score: number; total: number; percentage: number; passed: boolean; }
 export default function QuizAttemptPage() {
   const { id = "" } = useParams();
+  const navigate = useNavigate();
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<Result | null>(null);
@@ -27,7 +28,7 @@ export default function QuizAttemptPage() {
   if (loading) return <div className="empty-state glass-panel">Loading quiz…</div>;
   if (!quiz) return <div className="empty-state glass-panel"><p>{error || "Quiz unavailable"}</p></div>;
   if (result) return <section className="dashboard-feature glass-panel"><p className="eyebrow">QUIZ RESULT</p><h1>{result.passed ? "Well done!" : "Keep practising"}</h1><h2>{result.score} / {result.total} · {result.percentage}%</h2><p>{result.passed ? "You passed this quiz." : "You did not reach the pass mark yet."}</p><Link className="button-primary" to="/dashboard">Back to dashboard</Link></section>;
-  return <section className="dashboard-feature glass-panel"><Link to={-1 as unknown as string} className="text-action">← Back</Link><p className="eyebrow">KNOWLEDGE CHECK</p><h1>{quiz.title}</h1><p>{quiz.description}</p>
+  return <section className="dashboard-feature glass-panel"><button type="button" className="text-action" onClick={() => navigate(-1)}>← Back</button><p className="eyebrow">KNOWLEDGE CHECK</p><h1>{quiz.title}</h1><p>{quiz.description}</p>
     {quiz.questions.map((q,i)=><fieldset className="quiz-question" key={q._id}><legend>{i+1}. {q.prompt}</legend>{q.options.map((option,index)=><label className="quiz-option" key={index}><input type="radio" name={q._id} checked={answers[q._id]===index} onChange={()=>setAnswers(prev=>({...prev,[q._id]:index}))}/><span>{option}</span></label>)}</fieldset>)}
     {error && <p className="form-error">{error}</p>}<button className="button-primary" disabled={busy} onClick={submit}>{busy ? "Submitting…" : "Submit answers"}</button>
   </section>;
