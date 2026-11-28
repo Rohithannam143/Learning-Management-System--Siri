@@ -1,37 +1,49 @@
 # Implementation status
 
-## Implemented in this branch
+## Assessment-aligned implementation
 
-- Responsive React/TypeScript frontend with public landing, student, instructor and administrator views.
-- Firebase Authentication client integration for email/password sign-in, email verification and password-reset emails.
-- Firebase Admin ID-token verification on the API; MongoDB user records remain the source of LMS roles and profile data.
-- Legacy JWT endpoints retained for migration compatibility; new frontend sessions use Firebase ID tokens.
-- MongoDB models for users, courses, enrollments, assignments, submissions, quizzes and quiz attempts.
-- Password hashing for legacy accounts, profile editing, Firebase password changes with reauthentication, role checks, request validation, security headers and auth rate limiting.
-- Published course catalogue, enrollment, lesson completion and live student progress.
+- Responsive HTML/CSS/Bootstrap 5 frontend built with reusable React and TypeScript components.
+- Student registration and login using Express REST APIs, JWT sessions and bcrypt password hashing.
+- Role-based student, instructor and administrator dashboards with custom authorization middleware.
+- MongoDB/Mongoose data models for users, courses, enrollments, assignments, submissions, quizzes and quiz attempts.
+- Course catalogue, course details, enrollment, lesson completion and student learning progress.
 - Instructor course creation, lesson authoring, publishing and learner roster API.
 - Assignment authoring, learner submissions and instructor grading API.
-- Quiz authoring API with draft/published states, server-side answer validation and scoring, and instructor attempt reports.
-- Student quiz catalogue and interactive quiz attempts with server-calculated results.
-- Admin overview, user/role/status controls, course moderation and reports API.
+- Quiz authoring, draft/published states, server-side answer validation/scoring and instructor attempt reports.
+- Admin overview, user/role/status management, course moderation and reports API.
 - Student progress overview and personalized printable completion certificates (browser print/save-to-PDF).
-- MongoDB Atlas/Render and Firebase environment-variable templates, Render blueprint and GitHub Pages build configuration.
-- MySQL reference schema, Dockerfile, Vercel SPA routing and GitHub Actions workflows for frontend build/tests and backend tests.
+- MySQL relational reference schema, Dockerfile, Render blueprint, Vercel SPA routing and GitHub Actions frontend/backend checks.
+- Environment configuration through dotenv and deployment environment variables.
 
+## Assessment mapping
+
+| Assessment topic | Project implementation |
+|---|---|
+| HTML, CSS, JavaScript, Bootstrap | Responsive React UI using HTML, CSS, TypeScript/JavaScript and Bootstrap 5 |
+| Reusable React components and props | Component-based frontend and shared layouts |
+| Registration/login forms | JWT-backed registration and login forms |
+| API integration | React API client calling Express REST endpoints |
+| React Testing Library | Testing Library + Vitest tests |
+| Node.js and Express | Express API running on Node.js |
+| Course/student management | Courses, enrollments, students and instructor/admin APIs |
+| MongoDB CRUD | Mongoose models and API workflows |
+| MySQL models and SQL | Relational schema in `server/sql/schema.sql` |
+| JWT and bcrypt | Signed JWT access tokens and bcrypt password hashes |
+| Role-based authorization | Database-backed roles and custom Express middleware |
+| dotenv and deployment | Environment templates, Render blueprint and GitHub Pages workflow |
+ 
 ## Deployment checklist
 
-- [ ] Create MongoDB Atlas database/user and configure its connection string as `MONGODB_URI` on Render.
-- [ ] Configure Firebase Authentication Email/Password provider and authorized frontend domain.
-- [ ] Add Firebase web config as GitHub Actions repository variables: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`.
-- [ ] Add Firebase Admin service-account values as Render secrets: `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`.
-- [ ] Set Render `CLIENT_URL` to the exact deployed frontend origin; Render generates `JWT_SECRET`.
-- [ ] Set GitHub Actions variable `VITE_API_URL` to the deployed API origin plus `/api`, then rebuild/deploy the frontend.
-- [ ] Create the initial administrator MongoDB record using the seed script, then register/verify the same email through Firebase to link the account.
-- [ ] Deploy the API and frontend; verify `/api/health`, Firebase verification/reset emails, role access and CRUD workflows against production.
+- [ ] Create MongoDB Atlas database/user and configure `MONGODB_URI` on Render.
+- [ ] Set a strong generated `JWT_SECRET` on Render and retain it across deploys.
+- [ ] Set Render `CLIENT_URL` to the exact deployed frontend origin.
+- [ ] Set GitHub Actions variable `VITE_API_URL` to the deployed API origin plus `/api`.
+- [ ] Create the initial administrator with the bcrypt seed script.
+- [ ] Deploy the API and frontend; verify `/api/health`, login, role access and CRUD workflows against production.
 - [ ] Review dependency audit findings and update vulnerable packages.
-- [ ] Configure backups, HTTPS, monitoring, privacy/legal pages and operational support.
+- [ ] Configure backups, HTTPS, monitoring and privacy/legal pages.
 - [ ] Complete browser/device QA and user acceptance testing.
 
 ## Remaining product work
 
-Payment integration, hosted media/file storage, a detailed learning calendar, help/support content and a server-generated downloadable certificate PDF remain outstanding. Certificates currently use the browser print/save-to-PDF flow. Production operation is not verified until cloud credentials are configured and the deployed frontend/API are tested together.
+Payment integration, hosted media/file storage, a detailed learning calendar, help/support content and a server-generated downloadable certificate PDF remain outside the current assessment scope. Certificates currently use the browser print/save-to-PDF flow. Production operation is not verified until cloud credentials are configured and the deployed frontend/API are tested together.
