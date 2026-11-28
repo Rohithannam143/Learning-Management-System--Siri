@@ -1,0 +1,15 @@
+import {useEffect,useMemo,useState} from "react";
+import {Award,BookOpen,CheckCircle2,Target} from "lucide-react";
+import {Link} from "react-router-dom";
+import {api} from "../lib/api";
+interface Record{_id:string;progress:number;status:string;completedLessons:string[];course?:{_id:string;title:string;category:string;lessons:unknown[]};}
+export default function ProgressPage(){
+ const [items,setItems]=useState<Record[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");
+ useEffect(()=>{api<{items:Record[]}>("/enrollments/mine").then(r=>setItems(r.items)).catch(e=>setError(e.message||"Unable to load progress")).finally(()=>setLoading(false));},[]);
+ const totalLessons=useMemo(()=>items.reduce((n,x)=>n+(x.course?.lessons.length||0),0),[items]);
+ const done=items.reduce((n,x)=>n+x.completedLessons.length,0);
+ const avg=items.length?Math.round(items.reduce((n,x)=>n+x.progress,0)/items.length):0;
+ return <div><div className="page-heading"><div><p className="eyebrow">YOUR LEARNING JOURNEY</p><h1>Learning progress</h1><p>Track course completion and lesson milestones.</p></div><Link className="button-secondary" to="/catalogue">Explore courses</Link></div>
+ <div className="stats-grid"><div className="stat-card glass-panel"><span className="stat-icon tone-violet"><BookOpen/></span><div className="stat-content"><strong className="stat-value">{items.length}</strong><span className="stat-label">Enrolled courses</span></div></div><div className="stat-card glass-panel"><span className="stat-icon tone-blue"><CheckCircle2/></span><div className="stat-content"><strong className="stat-value">{done}/{totalLessons}</strong><span className="stat-label">Lessons completed</span></div></div><div className="stat-card glass-panel"><span className="stat-icon tone-mint"><Target/></span><div className="stat-content"><strong className="stat-value">{avg}%</strong><span className="stat-label">Average progress</span></div></div><div className="stat-card glass-panel"><span className="stat-icon tone-amber"><Award/></span><div className="stat-content"><strong className="stat-value">{items.filter(x=>x.status==="completed").length}</strong><span className="stat-label">Completed courses</span></div></div></div>
+ <section className="dashboard-feature glass-panel"><div className="section-heading"><div><p className="eyebrow">COURSE BREAKDOWN</p><h2>Your progress by course</h2></div></div>{loading?<p className="muted-label">Loading progress…</p>:error?<p className="form-error">{error}</p>:items.length?items.filter(x=>x.course).map(x=><div className="progress-course-row" key={x._id}><div className="progress-course-copy"><strong>{x.course!.title}</strong><small>{x.course!.category} · {x.completedLessons.length} of {x.course!.lessons.length} lessons</small></div><strong>{x.progress}%</strong><div className="progress-track"><span style={{width:x.progress+"%"}}/></div></div>):<div className="empty-state"><BookOpen/><h2>No learning activity yet</h2><p>Enroll in a course to start tracking your progress.</p></div>}</section></div>;
+}
