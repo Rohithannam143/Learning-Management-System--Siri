@@ -20,13 +20,17 @@ describe("EduSphere LMS",()=>{
   expect(screen.getByText("Python for Data Science")).toBeInTheDocument();
  });
  it("sends the selected search query to the course API",async()=>{
-  const fetchMock=vi.fn(async(input:RequestInfo|URL)=>{const url=String(input);const q=new URL(url).searchParams.get("q")||"";const items=catalogue.filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));return new Response(JSON.stringify({items}),{status:200,headers:{"Content-Type":"application/json"}});});
+  const fetchMock=vi.fn(async(input:RequestInfo|URL)=>{
+   const url=new URL(String(input),"http://localhost");
+   const q=url.searchParams.get("q")||"";
+   const items=catalogue.filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));
+   return new Response(JSON.stringify({items}),{status:200,headers:{"Content-Type":"application/json"}});
+  });
   vi.stubGlobal("fetch",fetchMock);
   render(<MemoryRouter><CoursesPage/></MemoryRouter>);
   const search=screen.getByRole("textbox",{name:/search courses/i});
   fireEvent.change(search,{target:{value:"React"}});
   expect(await screen.findByText("React.js Complete Guide")).toBeInTheDocument();
   await waitFor(()=>expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("q=React"),expect.any(Object)));
-  expect(fetchMock).toHaveBeenCalled();
  });
 });
