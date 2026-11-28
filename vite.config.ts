@@ -1,12 +1,14 @@
-import {defineConfig} from "vitest/config";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+
 export default defineConfig({
- plugins:[react()],
- test:{
-  environment:"jsdom",
-  setupFiles:"./src/test/setup.ts",
-  css:true,
-  globals:true,
-  include:["src/**/*.test.{ts,tsx}"]
- }
+  base: "/Learning-Management-System--Siri/",
+  plugins: [react()],
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.ts",
+    css: true,
+    globals: true,
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
 });
