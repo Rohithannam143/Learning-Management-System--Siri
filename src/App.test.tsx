@@ -23,7 +23,7 @@ describe("EduSphere LMS",()=>{
   const fetchMock=vi.fn(async(input:RequestInfo|URL)=>{const url=String(input);const q=new URL(url).searchParams.get("q")||"";const items=catalogue.filter(c=>c.title.toLowerCase().includes(q.toLowerCase()));return new Response(JSON.stringify({items}),{status:200,headers:{"Content-Type":"application/json"}});});
   vi.stubGlobal("fetch",fetchMock);
   render(<MemoryRouter><CoursesPage/></MemoryRouter>);
-  const search=screen.getByRole("searchbox",{name:/search by course/i});
+  const search=screen.getByRole("textbox",{name:/search by course/i});
   fireEvent.change(search,{target:{value:"React"}});
   expect(await screen.findByText("React.js Complete Guide")).toBeInTheDocument();
   await waitFor(()=>expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("q=React"),expect.any(Object)));
