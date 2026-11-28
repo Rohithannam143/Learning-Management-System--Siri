@@ -1,11 +1,11 @@
 # EduSphere LMS
 
-A role-based Learning Management System built with React, TypeScript, Node.js, Express and MongoDB. This repository also includes a MySQL relational schema for the database coursework/integration requirement.
+A role-based Learning Management System built with React, TypeScript, Node.js, Express, MongoDB and Firebase Authentication. A MySQL reference schema is also included for the database coursework/integration requirement.
 
 ## Roles and capabilities
 
-- **Student:** account registration/login, published course discovery, enrollment, lesson progress, assignments/submissions and completion certificates.
-- **Instructor:** create and manage courses, add lessons, publish courses, view enrolled learners, create assignments and grade submissions.
+- **Student:** account registration, verified email login, published course discovery, enrollment, lesson progress, assignments/submissions and completion certificates.
+- **Instructor:** create and manage courses, add lessons, publish courses, view enrolled learners, create quizzes and assignments, and grade submissions.
 - **Administrator:** platform overview, user/role/status management, course moderation and aggregate reports.
 
 ## Stack
@@ -13,18 +13,20 @@ A role-based Learning Management System built with React, TypeScript, Node.js, E
 | Layer | Technology |
 |---|---|
 | Frontend | React 18, TypeScript, Vite, React Router |
-| UI | Bootstrap 5, custom responsive glassmorphism CSS, Lucide |
+| UI | Bootstrap 5, responsive glassmorphism CSS, Lucide |
 | API | Node.js 20+, Express |
 | Main database | MongoDB + Mongoose |
-| Relational schema | MySQL (schema in `server/sql/schema.sql`) |
-| Authentication | JWT, bcrypt, role-based authorization |
+| Authentication | Firebase Authentication (email/password, verification, password reset) |
+| API identity verification | Firebase Admin SDK |
+| Authorization | MongoDB roles, server-side middleware |
+| Relational reference | MySQL schema in `server/sql/schema.sql` |
 | Validation/security | Zod, Helmet, CORS, rate limiting |
 | Tests | Vitest, Testing Library, Node test runner |
 | CI | GitHub Actions |
 
-## Run locally
+## Local setup
 
-### 1. Frontend
+### Frontend
 
 From the repository root:
 
@@ -34,9 +36,9 @@ npm install
 npm run dev
 ```
 
-Frontend default: http://localhost:5173
+Set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID` from your Firebase Web App configuration.
 
-### 2. API
+### API
 
 In another terminal:
 
@@ -47,56 +49,52 @@ npm install
 npm run dev
 ```
 
-API default: http://localhost:5000
+Set `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), `CLIENT_URL`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY`. The Firebase Admin values come from a service account. Keep the private key and MongoDB URI secret; never commit them.
 
-Set `MONGODB_URI` to a local MongoDB instance or MongoDB Atlas connection string. Set `CLIENT_URL` to the frontend origin. Use a long, unique random `JWT_SECRET`; never commit real secrets.
+Enable **Email/Password** provider in Firebase Authentication and configure the authorized domains and email verification template in Firebase Console. Firebase sends verification and password-reset emails; no separate SMTP provider is required for these flows.
 
-### 3. Create the first administrator
+### Administrator account
 
-After configuring the server environment:
+Create the initial admin record with:
 
 ```bash
 cd server
 npm run seed:admin -- "Platform Admin" admin@example.com "Use-A-Long-Unique-Password"
 ```
 
-The seed command creates or updates the supplied admin account. Change the example credentials and keep them private.
+Then create/sign in to the same email through Firebase and verify it. The first verified Firebase session links to the existing MongoDB admin record by email, preserving the admin role. Do not expose admin credentials.
 
-## Tests and production build
+## Deployment
 
-Frontend:
+- **Frontend:** GitHub Pages or another static host. Configure `VITE_API_URL` to the deployed API URL plus `/api`, and set all four `VITE_FIREBASE_*` values at build time.
+- **Backend:** Render using `render.yaml`. Configure `MONGODB_URI`, `CLIENT_URL` (the exact deployed frontend origin), and the three Firebase Admin values in Render environment settings. Render generates `JWT_SECRET`.
+- **Database:** Create a MongoDB Atlas database, create a least-privilege database user, allow the Render service network as required, and use the Atlas connection string as `MONGODB_URI`.
+- Never put Firebase service-account private keys, database passwords, or JWT secrets in frontend variables or Git.
+
+## Checks
 
 ```bash
+npm install
 npm run build
 npm test
+cd server && npm install && npm test
 ```
-
-Backend:
-
-```bash
-cd server
-npm test
-```
-
-GitHub Actions runs frontend build/tests and backend tests for pushes to feature branches and pull requests to main.
 
 ## API overview
 
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `POST /api/auth/firebase/session` exchanges a verified Firebase ID token for the MongoDB LMS user profile.
+- `GET /api/auth/me`, `PATCH /api/auth/profile`
 - `GET /api/courses`, `GET /api/courses/:id`, course create/update/publish/archive endpoints
 - `POST /api/enrollments/:courseId`, `GET /api/enrollments/mine`, lesson completion endpoint
 - `GET /api/instructor/courses`, `GET /api/instructor/students`
 - `/api/assignments` for assignment creation, learner submission and instructor grading
+- `/api/quizzes` for instructor authoring and student attempts
 - `GET /api/certificates/mine` for completed-course certificate records
 - `/api/admin` for platform overview, users, roles, moderation and reports
 - `GET /api/health` for service health
 
-Protected API endpoints require an `Authorization: Bearer <token>` header. Public registration always creates a student; instructor/admin roles must be assigned by an administrator.
+Protected API endpoints require a Firebase ID token in `Authorization: Bearer <token>`. The server verifies tokens with Firebase Admin and then loads the user's role from MongoDB. Public sign-up always creates a student; instructor/admin roles must be assigned by an administrator.
 
-## Data model
+## Remaining production work
 
-MongoDB models: User, Course, Enrollment, Assignment and Submission. The MySQL schema defines users, course catalog and enrollments with foreign keys and indexes.
-
-## Current implementation notes
-
-The core API, authentication flow, role-aware navigation, student course catalogue, instructor course creation and dashboard foundations are implemented. Some screens—such as full lesson editing, detailed learner profile/settings, quiz authoring, payment processing, file/video hosting, email verification, password reset and downloadable PDF certificate rendering—remain extension work and are not represented as completed functionality. Configure production-grade secrets, database backups, HTTPS, monitoring and deployment settings before real-world use.
+The feature branch contains the core LMS workflows and deployment scaffolding, but production readiness still requires configured cloud credentials, a live MongoDB Atlas database, deployed API/frontend integration testing, dependency/security review, backups/monitoring, and browser/device QA. Payment processing, managed video/file storage and a fully downloadable server-generated certificate PDF are not included. Certificates currently use the browser print/save-to-PDF flow.
