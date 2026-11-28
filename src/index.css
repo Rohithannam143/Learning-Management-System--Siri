@@ -221,3 +221,12 @@ textarea.plain-field{resize:vertical;line-height:1.6}
 .admin-table td:first-child small{margin-top:4px;color:var(--muted);font-size:9px}
 .admin-table select{max-width:140px;padding:6px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font-size:10px}
 .empty-table{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+
+.course-detail-hero h1{margin:13px 0 8px;font:800 clamp(25px,4vw,36px) "Manrope",sans-serif;letter-spacing:-1px}
+.course-detail-hero>p{max-width:760px;color:var(--muted);font-size:13px;line-height:1.8}
+.lesson-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-top:1px solid var(--line)}
+.lesson-number{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;color:var(--purple);border-radius:10px;background:#f0eaff}
+.lesson-copy{display:grid;flex:1;gap:4px;min-width:0}
+.lesson-copy strong{font-size:12px}
+.lesson-copy small{color:var(--muted);font-size:10px}
+@media(max-width:640px){.lesson-row{align-items:flex-start;flex-wrap:wrap}.lesson-row .button-secondary{margin-left:47px}}
