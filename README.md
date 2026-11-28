@@ -1,32 +1,33 @@
 # EduSphere LMS
 
-A role-based Learning Management System built with React, TypeScript, Node.js, Express, MongoDB and Firebase Authentication. A MySQL reference schema is also included for the database coursework/integration requirement.
+A role-based Online Learning Management System built to align with the SparkIIT Full-Stack Web Development assessment. The application uses React, Bootstrap, Node.js, Express, MongoDB and MySQL, with JWT authentication and bcrypt password hashing.
+
+## Assessment-aligned technology stack
+
+| Assessment area | Implementation |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript/TypeScript, React 18 |
+| Responsive UI | Bootstrap 5 and custom responsive CSS |
+| React development | Reusable components, props, forms, React Router and API state |
+| Frontend testing | Vitest and React Testing Library |
+| Backend | Node.js and Express.js REST APIs |
+| Main database | MongoDB with Mongoose |
+| Relational database | MySQL schema, relationships, joins and normalization reference |
+| Authentication | JSON Web Tokens (JWT) |
+| Password security | bcryptjs password hashing |
+| Authorization | Student, instructor and administrator roles with custom Express middleware |
+| Validation/security | Zod, Helmet, CORS, rate limiting and dotenv |
+| Deployment | GitHub Pages frontend, Render API and MongoDB Atlas |
 
 ## Roles and capabilities
 
-- **Student:** account registration, verified email login, published course discovery, enrollment, lesson progress, assignments/submissions and completion certificates.
+- **Student:** register/login, discover published courses, enroll, complete lessons, track progress, take quizzes, submit assignments and view printable completion certificates.
 - **Instructor:** create and manage courses, add lessons, publish courses, view enrolled learners, create quizzes and assignments, and grade submissions.
 - **Administrator:** platform overview, user/role/status management, course moderation and aggregate reports.
 
-## Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React 18, TypeScript, Vite, React Router |
-| UI | Bootstrap 5, responsive glassmorphism CSS, Lucide |
-| API | Node.js 20+, Express |
-| Main database | MongoDB + Mongoose |
-| Authentication | Firebase Authentication (email/password, verification, password reset) |
-| API identity verification | Firebase Admin SDK |
-| Authorization | MongoDB roles, server-side middleware |
-| Relational reference | MySQL schema in `server/sql/schema.sql` |
-| Validation/security | Zod, Helmet, CORS, rate limiting |
-| Tests | Vitest, Testing Library, Node test runner |
-| CI | GitHub Actions |
-
 ## Local setup
 
-### Frontend
+### 1. Frontend
 
 From the repository root:
 
@@ -36,9 +37,9 @@ npm install
 npm run dev
 ```
 
-Set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, and `VITE_FIREBASE_APP_ID` from your Firebase Web App configuration.
+Set `VITE_API_URL` to your API URL plus `/api`. The default is `http://localhost:5000/api`.
 
-### API
+### 2. Backend
 
 In another terminal:
 
@@ -49,27 +50,23 @@ npm install
 npm run dev
 ```
 
-Set `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), `CLIENT_URL`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY`. The Firebase Admin values come from a service account. Keep the private key and MongoDB URI secret; never commit them.
+Configure `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), `CLIENT_URL`, and optional `BCRYPT_ROUNDS`. Never commit real credentials.
 
-Enable **Email/Password** provider in Firebase Authentication and configure the authorized domains and email verification template in Firebase Console. Firebase sends verification and password-reset emails; no separate SMTP provider is required for these flows.
-
-### Administrator account
-
-Create the initial admin record with:
+### 3. Create the first administrator
 
 ```bash
 cd server
 npm run seed:admin -- "Platform Admin" admin@example.com "Use-A-Long-Unique-Password"
 ```
 
-Then create/sign in to the same email through Firebase and verify it. The first verified Firebase session links to the existing MongoDB admin record by email, preserving the admin role. Do not expose admin credentials.
+The seed command stores a bcrypt hash and assigns the administrator role. Keep the credentials private.
 
 ## Deployment
 
-- **Frontend:** GitHub Pages or another static host. Configure `VITE_API_URL` to the deployed API URL plus `/api`, and set all four `VITE_FIREBASE_*` values at build time.
-- **Backend:** Render using `render.yaml`. Configure `MONGODB_URI`, `CLIENT_URL` (the exact deployed frontend origin), and the three Firebase Admin values in Render environment settings. Render generates `JWT_SECRET`.
-- **Database:** Create a MongoDB Atlas database, create a least-privilege database user, allow the Render service network as required, and use the Atlas connection string as `MONGODB_URI`.
-- Never put Firebase service-account private keys, database passwords, or JWT secrets in frontend variables or Git.
+- **Database:** Create a MongoDB Atlas cluster and least-privilege database user. Add the Atlas connection string as Render's `MONGODB_URI`.
+- **Backend:** Deploy using `render.yaml`. Set `CLIENT_URL` to the exact frontend origin. Render generates a secure `JWT_SECRET`; retain it across deploys so existing tokens remain valid.
+- **Frontend:** Deploy with GitHub Pages. Set the GitHub Actions repository variable `VITE_API_URL` to the deployed API origin plus `/api`.
+- **Secrets:** Keep `MONGODB_URI` and `JWT_SECRET` in Render environment settings, never in frontend variables or Git.
 
 ## Checks
 
@@ -80,21 +77,24 @@ npm test
 cd server && npm install && npm test
 ```
 
+GitHub Actions runs frontend build/tests and backend tests for feature-branch pushes and pull requests to main.
+
 ## API overview
 
-- `POST /api/auth/firebase/session` exchanges a verified Firebase ID token for the MongoDB LMS user profile.
-- `GET /api/auth/me`, `PATCH /api/auth/profile`
-- `GET /api/courses`, `GET /api/courses/:id`, course create/update/publish/archive endpoints
-- `POST /api/enrollments/:courseId`, `GET /api/enrollments/mine`, lesson completion endpoint
-- `GET /api/instructor/courses`, `GET /api/instructor/students`
-- `/api/assignments` for assignment creation, learner submission and instructor grading
-- `/api/quizzes` for instructor authoring and student attempts
-- `GET /api/certificates/mine` for completed-course certificate records
-- `/api/admin` for platform overview, users, roles, moderation and reports
-- `GET /api/health` for service health
+- `POST /api/auth/register` — creates a student account and returns a JWT.
+- `POST /api/auth/login` — verifies the bcrypt password hash and returns a JWT.
+- `GET /api/auth/me`, `PATCH /api/auth/profile`, `PATCH /api/auth/password`.
+- `GET /api/courses`, `GET /api/courses/:id`, course create/update/publish/archive endpoints.
+- `POST /api/enrollments/:courseId`, `GET /api/enrollments/mine`, lesson completion endpoint.
+- `GET /api/instructor/courses`, `GET /api/instructor/students`.
+- `/api/assignments` for assignment creation, learner submission and instructor grading.
+- `/api/quizzes` for instructor authoring and student attempts.
+- `GET /api/certificates/mine` for completed-course certificate records.
+- `/api/admin` for platform overview, users, roles, moderation and reports.
+- `GET /api/health` for service health.
 
-Protected API endpoints require a Firebase ID token in `Authorization: Bearer <token>`. The server verifies tokens with Firebase Admin and then loads the user's role from MongoDB. Public sign-up always creates a student; instructor/admin roles must be assigned by an administrator.
+Protected API endpoints require `Authorization: Bearer <JWT>`. The API verifies token signature, algorithm, issuer, audience and expiry, then loads the current user and role from MongoDB. Public registration always creates a student; instructor/admin roles must be assigned by an administrator.
 
-## Remaining production work
+## Current scope and production checklist
 
-The feature branch contains the core LMS workflows and deployment scaffolding, but production readiness still requires configured cloud credentials, a live MongoDB Atlas database, deployed API/frontend integration testing, dependency/security review, backups/monitoring, and browser/device QA. Payment processing, managed video/file storage and a fully downloadable server-generated certificate PDF are not included. Certificates currently use the browser print/save-to-PDF flow.
+The core LMS workflows and assessment technology requirements are implemented in the feature branch. Before real-world use, configure Atlas and Render, deploy the frontend with the correct API URL, test all roles and CRUD workflows against the live database, review dependency audit findings, configure backups/monitoring and complete browser/device QA. Payment processing, hosted media/file storage, a detailed learning calendar, help/support content and server-generated PDF certificates are not included. Certificates currently use the browser print/save-to-PDF flow.
