@@ -43,7 +43,7 @@ router.patch("/:id",authenticate,authorize("instructor","admin"),asyncHandler(as
  const course=await Course.findById(req.params.id);
  if(!course)return res.status(404).json({message:"Course not found"});
  if(req.user.role!=="admin"&&String(course.instructor)!==req.user.id)return res.status(403).json({message:"You can only edit your own courses"});
- const allowed=["title","subtitle","description","category","level","thumbnailUrl","price","tags","lessons","status"];
+ const allowed=["title","subtitle","description","category","level","thumbnailUrl","price","tags"];
  for(const key of allowed)if(req.body[key]!==undefined)course[key]=req.body[key];
  await course.save();res.json({course});
 }));
