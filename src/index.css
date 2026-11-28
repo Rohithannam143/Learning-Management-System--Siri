@@ -244,3 +244,14 @@ textarea.plain-field{resize:vertical;line-height:1.6}
 .quiz-question .form-field{display:block;margin:12px 0}
 
 .form-success{margin:0;padding:10px 12px;color:#18794e;border:1px solid #b7e4cd;border-radius:9px;background:#effaf3;font-size:11px;line-height:1.5}
+
+.progress-course-row{display:grid;grid-template-columns:1fr auto;gap:9px 16px;padding:17px 0;border-top:1px solid var(--line)}
+.progress-course-copy{display:grid;gap:4px}.progress-course-copy strong{font-size:12px}.progress-course-copy small{font-size:10px;color:var(--muted)}
+.progress-course-row>.progress-track{grid-column:1/-1}
+.certificate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.certificate-paper{padding:14px;border:1px solid #e6dcb8;border-radius:16px;background:#fffdf5;text-align:center;box-shadow:var(--shadow)}
+.certificate-inner{padding:24px 15px;border:3px double #c5a85a;color:#51452b}
+.certificate-inner>svg{color:#b38a32}.certificate-inner h2{font:800 22px "Manrope",sans-serif;margin:12px 0}.certificate-inner h3{font:800 17px "Manrope",sans-serif;margin:12px 0;color:#3d315f}
+.certificate-caption{font-size:11px;color:#81775f}.certificate-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:25px;padding-top:12px;border-top:1px solid #dfd2aa;font-size:9px}
+.certificate-paper>.button-primary{margin:12px auto 2px}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white!important}.app-sidebar,.app-topbar,.no-print{display:none!important}.app-main{margin:0!important}.page-content{padding:0!important}.certificate-grid{display:block}.certificate-paper{break-inside:avoid;box-shadow:none;border:0;margin:0 auto 10mm;width:100%;max-width:270mm}.certificate-inner{min-height:170mm;display:flex;flex-direction:column;justify-content:center}.certificate-paper>.button-primary{display:none!important}}
