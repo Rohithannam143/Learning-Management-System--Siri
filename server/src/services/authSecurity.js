@@ -1,5 +1,9 @@
-import {createHash,randomInt} from "node:crypto";
-export function hashCode(code){return createHash("sha256").update(String(code)).digest("hex");}
+import {createHmac,randomInt} from "node:crypto";
+export function hashCode(code){
+ const secret=process.env.JWT_SECRET;
+ if(!secret||secret.length<32)throw Object.assign(new Error("JWT_SECRET must contain at least 32 characters"),{statusCode:500});
+ return createHmac("sha256",secret).update(String(code)).digest("hex");
+}
 export function generateCode(){return String(randomInt(0,1000000)).padStart(6,"0");}
 export async function verifyCaptcha(token,ip){
  if(!process.env.TURNSTILE_SECRET_KEY)throw Object.assign(new Error("CAPTCHA verification is not configured"),{statusCode:503});
