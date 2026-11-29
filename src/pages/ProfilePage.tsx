@@ -3,16 +3,16 @@ import {useAuth} from "../auth/AuthContext";
 import {api} from "../lib/api";
 
 export default function ProfilePage(){
- const {user}=useAuth();
+ const {user,updateUser}=useAuth();
  const [name,setName]=useState(user?.name||"");
- const [bio,setBio]=useState("");
- const [avatarUrl,setAvatarUrl]=useState("");
+ const [bio,setBio]=useState(user?.bio||"");
+ const [avatarUrl,setAvatarUrl]=useState(user?.avatarUrl||"");
  const [message,setMessage]=useState("");
  const [error,setError]=useState("");
  const [saving,setSaving]=useState(false);
  async function submit(event:FormEvent){
   event.preventDefault();setSaving(true);setError("");setMessage("");
-  try{await api("/auth/profile",{method:"PATCH",body:JSON.stringify({name,bio,avatarUrl})});setMessage("Profile saved. Refresh the page to see the updated account name throughout the app.");}
+  try{const result=await api<{user:NonNullable<typeof user>}>("/auth/profile",{method:"PATCH",body:JSON.stringify({name,bio,avatarUrl})});updateUser(result.user);setMessage("Your profile has been updated.");}
   catch(e){setError(e instanceof Error?e.message:"Unable to save profile");}
   finally{setSaving(false);}
  }
