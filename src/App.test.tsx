@@ -11,7 +11,7 @@ const catalogue=[
 describe("EduSphere LMS",()=>{
  it("renders the public landing page",()=>{
   render(<MemoryRouter><LandingPage/></MemoryRouter>);
-  expect(screen.getByRole("heading",{name:/make room for/i})).toBeInTheDocument();
+  expect(screen.getByRole("heading",{name:/your next skill starts here/i})).toBeInTheDocument();
  });
  it("requests and displays published courses from the API",async()=>{
   vi.stubGlobal("fetch",vi.fn(async()=>new Response(JSON.stringify({items:catalogue}),{status:200,headers:{"Content-Type":"application/json"}})));
