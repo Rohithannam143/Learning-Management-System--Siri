@@ -209,3 +209,186 @@ input,textarea,select{accent-color:#a99bf2}
 .planner-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:18px;align-items:start}.planner-calendar,.planner-tasks{padding:22px}.planner-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.planner-panel-heading .eyebrow{margin-bottom:5px}.planner-panel-heading h2{font-size:20px;margin:0;color:#f1f4fa}.planner-month-controls{display:flex;gap:6px}.planner-month-controls button{min-width:34px;height:34px;padding:0 9px;border:1px solid #465a75;border-radius:9px;background:#30415a;color:#d5deeb;font-size:11px;font-weight:700;display:grid;place-items:center}.planner-weekdays,.planner-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.planner-weekdays{margin-bottom:8px}.planner-weekdays span{text-align:center;color:#899bb3;font-size:10px;font-weight:800;padding:7px 0}.planner-day{position:relative;min-height:62px;border:1px solid transparent;border-radius:10px;background:#2b3d55;color:#dbe3ef;font-size:12px;font-weight:700;display:grid;place-items:center}.planner-day:hover{background:#394766;border-color:#6c65a1}.planner-day.outside{color:#71839d;background:#24344a}.planner-day.today span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#3f4165;color:#e0d9ff}.planner-day.selected{border-color:#a99bf2;background:#3c3c60;color:#fff;box-shadow:inset 0 0 0 1px rgba(169,155,242,.2)}.planner-day i,.planner-calendar-legend i{position:absolute;width:5px;height:5px;border-radius:50%;bottom:8px;left:calc(50% - 2px)}.planner-day i.has-open,.planner-calendar-legend i.has-open{background:#b3a4ff}.planner-day i.all-done,.planner-calendar-legend i.all-done{background:#70d0b5}.planner-calendar-legend{display:flex;gap:18px;margin-top:18px;padding-top:15px;border-top:1px solid #3b4e68}.planner-calendar-legend span{position:relative;padding-left:14px;color:#9eacc1;font-size:10px}.planner-calendar-legend i{left:0;top:5px;bottom:auto}
 .planner-count{min-width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#414064;color:#d4ccff;font-size:12px;font-weight:800}.planner-add-form{padding:14px;border:1px solid #40536d;border-radius:13px;background:#203149;display:grid;gap:9px}.planner-add-form label{font-size:11px;font-weight:800;color:#c6d1e1}.planner-add-form>input,.planner-add-row input{width:100%;min-width:0;padding:10px;border:1px solid #435670;border-radius:9px;background:#1a2a3e;color:#eff3fa;font-size:12px}.planner-add-form input:focus{border-color:#a99bf2;outline:none;box-shadow:0 0 0 3px rgba(169,155,242,.13)}.planner-add-row{display:flex;gap:8px;align-items:center}.planner-add-row .button-primary{padding:9px 11px;font-size:11px;white-space:nowrap}.planner-add-row input{flex:1}.planner-filter{display:flex;gap:5px;padding:4px;margin:16px 0 8px;border-radius:10px;background:#1d2d42}.planner-filter button{flex:1;padding:7px;border:0;border-radius:7px;background:transparent;color:#99a9bf;font-size:10px;font-weight:800}.planner-filter button.active{background:#414064;color:#ded7ff}.planner-task-list{display:grid}.planner-task{display:flex;align-items:center;gap:10px;padding:11px 7px;border-bottom:1px solid #3b4e68}.planner-task-check,.planner-task-delete{flex:none;border:0;background:transparent;color:#a99bf2;padding:3px;display:grid;place-items:center}.planner-task>span{flex:1;min-width:0;color:#e6ecf5;font-size:12px;font-weight:700;overflow-wrap:anywhere}.planner-task>span small{display:block;margin-top:3px;color:#8fa0b7;font-size:10px;font-weight:500}.planner-task.completed>span{color:#91a2b9;text-decoration:line-through}.planner-task.completed .planner-task-check{color:#72d2b6}.planner-task-delete{color:#8293aa}.planner-task-delete:hover{color:#ff9ca5}.planner-empty{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#8be0c9}.planner-empty strong{font-size:13px;color:#e5ebf5}.planner-empty small{max-width:220px;color:#94a5bc;font-size:10px}.planner-storage-note{display:flex;align-items:center;gap:7px;color:#8fa0b7;font-size:10px;margin:0}.planner-storage-note svg{color:#79cbb5;flex:none}
 @media(max-width:980px){.planner-layout{grid-template-columns:1fr}}@media(max-width:600px){.planner-stats{gap:8px}.planner-stats article{padding:11px 8px;column-gap:7px}.planner-stats article svg{width:32px;height:32px;padding:8px}.planner-stats strong{font-size:19px}.planner-stats small{font-size:9px}.planner-calendar,.planner-tasks{padding:14px}.planner-day{min-height:45px}.planner-weekdays span{font-size:9px}.planner-date-pill{display:none}}
+
+
+/* =========================================================
+   EDUSPHERE — WARM IVORY + MIDNIGHT NAVY DESIGN SYSTEM
+   Final theme layer: intentionally overrides legacy palettes.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --ink:#111827;
+  --muted:#596579;
+  --line:#e7e1d5;
+  --surface:#ffffff;
+  --canvas:#f7f4ec;
+  --violet:#17365d;
+  --violet-dark:#102b4c;
+  --violet-soft:#e8eef5;
+  --blue:#244d78;
+  --mint:#267b68;
+  --amber:#a66b25;
+  --shadow:0 18px 48px rgba(22,35,52,.09);
+  --radius:18px;
+}
+html,body,#root{min-height:100%;background:#f7f4ec;color:#111827}
+body{background:#f7f4ec;color:#111827}
+h1,h2,h3,h4,strong{color:inherit}
+::selection{background:#cbd8e7;color:#10243c}
+a{color:#17365d}
+a:hover{color:#0b2442}
+button,input,textarea,select{accent-color:#17365d}
+:focus-visible{outline:3px solid rgba(36,77,120,.42);outline-offset:3px}
+.glass-panel,.dashboard-feature,.side-panel,.stat-card,.report-card,.table-wrap,.content-panel,.settings-card,.catalogue-toolbar{
+ background:#fff;border:1px solid #e7e1d5;color:#111827;box-shadow:0 8px 26px rgba(22,35,52,.055)
+}
+.public-page{background:linear-gradient(180deg,#fbf9f3 0%,#f7f4ec 62%,#fff 100%);color:#111827}
+.public-header,.cinematic-header{background:rgba(255,255,255,.9);border:1px solid #e7e1d5;box-shadow:0 10px 28px rgba(22,35,52,.07)}
+.public-header nav a,.nav-login{color:#34445a}
+.public-header nav a:hover,.nav-login:hover{color:#102b4c}
+.brand-copy strong{color:#111827}
+.brand-copy small{color:#667085}
+.brand-mark{background:linear-gradient(145deg,#244d78,#102b4c);box-shadow:0 7px 16px rgba(16,43,76,.2)}
+.hero-copy h1,.cinematic-copy h1{color:#111827}
+.hero-copy h1 span,.cinematic-copy h1 span{color:#244d78}
+.hero-copy>p{color:#596579}
+.hero-trust{color:#596579}
+.hero-trust svg{color:#244d78}
+.public-header nav a:hover{color:#102b4c}
+.eyebrow{color:#244d78}
+.tag-violet,.catalogue-count{background:#e8eef5;color:#17365d}
+.tag-blue{background:#eaf1f7;color:#244d78}
+.tag-mint{background:#e7f3ed;color:#267b68}
+.glass-panel{background:rgba(255,255,255,.94);border-color:#e7e1d5}
+.button-primary{background:linear-gradient(135deg,#244d78,#102b4c);color:#fff;box-shadow:0 7px 16px rgba(16,43,76,.18)}
+.button-primary:hover{background:linear-gradient(135deg,#183c64,#0b213b);color:#fff;box-shadow:0 12px 24px rgba(16,43,76,.25)}
+.button-secondary{background:#fff;border-color:#d9dfe7;color:#17365d}
+.button-secondary:hover{background:#edf2f7;border-color:#9aafc5;color:#102b4c}
+.button-quiet{color:#34445a}
+.button-quiet:hover{background:#edf2f7;color:#102b4c}
+.text-action,.inline-link{color:#17365d}
+.text-action:hover,.inline-link:hover{color:#071d35}
+.auth-page{background:radial-gradient(ellipse at 50% 0%,rgba(36,77,120,.08),transparent 44%),#f7f4ec}
+.auth-card{background:#fff;border:1px solid #e7e1d5;box-shadow:0 22px 60px rgba(22,35,52,.1)}
+.auth-heading h1{color:#111827}
+.auth-heading>p:last-child,.auth-switch{color:#596579}
+.auth-back{color:#34445a}
+.auth-note{color:#667085}
+.form-field{color:#27364a}
+.form-field>div,.plain-field,.form-field textarea{background:#fff;border-color:#d9dfe7;color:#111827}
+.form-field>div:focus-within,.plain-field:focus,.form-field textarea:focus{border-color:#244d78;box-shadow:0 0 0 3px rgba(36,77,120,.12)}
+.form-field input:not(.plain-field),.plain-field{color:#111827}
+.form-field input::placeholder,.plain-field::placeholder{color:#8792a3}
+.otp-icon{background:#e8eef5;color:#17365d}
+.form-error{background:#fff0ee;color:#a52e2e}
+.form-success{background:#e7f3ed;color:#176b55}
+.app-shell{background:#f7f4ec;color:#111827}
+.app-sidebar{background:#fff;border-color:#e7e1d5}
+.sidebar-label,.sidebar-version{color:#8993a2}
+.sidebar-link{color:#475569}
+.sidebar-link svg{color:#718096}
+.sidebar-link:hover{background:#edf2f7;color:#102b4c}
+.sidebar-link.active{background:#e8eef5;color:#102b4c;box-shadow:inset 3px 0 #17365d}
+.sidebar-link.active svg{color:#17365d}
+.help-card{background:linear-gradient(145deg,#f7f9fb,#edf2f7);border-color:#dce4ed}
+.help-card strong{color:#111827}
+.help-card p{color:#596579}
+.help-card a{color:#17365d}
+.app-topbar{background:rgba(255,255,255,.94);border-color:#e7e1d5}
+.global-search{background:#fbfaf7;border-color:#e4dfd5;color:#718096}
+.global-search input{color:#111827}
+.global-search input::placeholder{color:#8993a2}
+.global-search kbd{background:#fff;border-color:#e2e5e9;color:#667085}
+.profile-menu{border-color:#e7e1d5}
+.profile-copy strong{color:#111827}
+.profile-copy span{color:#667085}
+.avatar{background:#e8eef5;color:#17365d}
+.icon-button{color:#596579}
+.icon-button:hover:not(:disabled){background:#edf2f7;color:#102b4c}
+.page-content{color:#111827}
+.welcome-row h1,.page-heading h1,.section-heading h2,.side-panel h2,.course-card h3{color:#111827}
+.welcome-subtitle,.page-heading>div>p:last-child{color:#596579}
+.stat-label{color:#34445a}
+.stat-content small{color:#667085}
+.stat-icon.tone-violet{background:#e8eef5;color:#17365d}
+.stat-icon.tone-blue{background:#eaf1f7;color:#244d78}
+.stat-icon.tone-mint{background:#e7f3ed;color:#267b68}
+.stat-icon.tone-amber{background:#fbf0df;color:#a66b25}
+.progress-track{background:#e8e4dc}
+.progress-track span,.preview-progress span{background:linear-gradient(90deg,#17365d,#52769a)}
+.catalogue-search{background:#fff;border-color:#e1e4e8;color:#718096}
+.catalogue-search input{color:#111827}
+.filter-chip{background:#fff;border-color:#dfe4ea;color:#34445a}
+.filter-chip:hover,.filter-chip.selected{background:#e8eef5;border-color:#9aafc5;color:#102b4c}
+.course-card,.cinematic-featured .course-card{background:#fff;border:1px solid #e7e1d5;box-shadow:0 8px 25px rgba(22,35,52,.06)}
+.course-card:hover{border-color:#9aafc5;box-shadow:0 18px 38px rgba(22,35,52,.12)}
+.course-card-body{background:#fff}
+.course-card h3{color:#111827}
+.course-card p,.course-meta{color:#596579}
+.subtle-icon-button{background:#f5f7fa;border-color:#dfe4ea;color:#17365d}
+.empty-state h2{color:#111827}
+.empty-state p{color:#596579}
+.streak-pill{background:#fbf3e5;border-color:#eadcc5;color:#a66b25}
+.streak-pill strong{color:#5c4629}
+.streak-pill small{color:#8c7555}
+.table-row,table th,table td{border-color:#e2e5e9;color:#27364a}
+table thead{background:#f0f2f5}
+input,textarea,select{color-scheme:light}
+.planner-date-pill{border-color:#dce4ed;background:#fff;color:#34445a}
+.planner-stats article{background:#fff;border-color:#e7e1d5}
+.planner-stats article svg{background:#e8eef5;color:#17365d}
+.planner-stats article:nth-child(2) svg{background:#eaf1f7;color:#244d78}
+.planner-stats article:nth-child(3) svg{background:#e7f3ed;color:#267b68}
+.planner-stats strong{color:#111827}
+.planner-stats small{color:#596579}
+.planner-panel-heading h2{color:#111827}
+.planner-month-controls button{border-color:#dfe4ea;background:#fff;color:#34445a}
+.planner-month-controls button:hover{background:#edf2f7;border-color:#9aafc5;color:#102b4c}
+.planner-weekdays span{color:#667085}
+.planner-day{background:#f4f2ed;color:#27364a}
+.planner-day:hover{background:#e9eef4;border-color:#9aafc5}
+.planner-day.outside{color:#a0a8b4;background:#faf9f6}
+.planner-day.today span{background:#e8eef5;color:#17365d}
+.planner-day.selected{border-color:#244d78;background:#e8eef5;color:#102b4c}
+.planner-day i.has-open,.planner-calendar-legend i.has-open{background:#244d78}
+.planner-day i.all-done,.planner-calendar-legend i.all-done{background:#267b68}
+.planner-calendar-legend{border-color:#e7e1d5}
+.planner-calendar-legend span{color:#596579}
+.planner-count{background:#e8eef5;color:#17365d}
+.planner-add-form{background:#f8f7f3;border-color:#e2ddd3}
+.planner-add-form label{color:#34445a}
+.planner-add-form>input,.planner-add-row input{background:#fff;border-color:#d9dfe7;color:#111827}
+.planner-add-form input:focus{border-color:#244d78;box-shadow:0 0 0 3px rgba(36,77,120,.12)}
+.planner-filter{background:#f0eee8}
+.planner-filter button{color:#596579}
+.planner-filter button.active{background:#17365d;color:#fff}
+.planner-task{border-color:#e7e1d5}
+.planner-task>span{color:#111827}
+.planner-task>span small{color:#667085}
+.planner-task.completed>span{color:#8993a2}
+.planner-task-check{color:#17365d}
+.planner-task.completed .planner-task-check{color:#267b68}
+.planner-task-delete{color:#718096}
+.planner-empty{color:#267b68}
+.planner-empty strong{color:#111827}
+.planner-empty small,.planner-storage-note{color:#667085}
+.planner-storage-note svg{color:#267b68}
+/* Keep the cinematic hero as the intentional dark contrast panel; all surrounding sections use warm ivory. */
+.cinematic-hero{background:#102b4c}
+.cinematic-hero:after{background:linear-gradient(90deg,rgba(9,24,42,.88),rgba(9,24,42,.5) 48%,rgba(9,24,42,.12)),linear-gradient(0deg,rgba(9,24,42,.76),transparent 48%)}
+.cinematic-copy h1{color:#fff}
+.cinematic-copy h1 span{color:#d5e2f0}
+.cinematic-copy>p,.hero-kicker,.hero-proof,.hero-caption,.scroll-cue{color:#e0e8f1}
+.cinematic-header .brand-copy strong{color:#111827}
+.edusphere-home .public-footer{border-color:#e7e1d5;color:#667085}
+.edusphere-home .public-footer .brand-copy strong{color:#111827}
+/* Unified interaction polish and reduced-motion accessibility */
+.button-primary,.button-secondary,.button-quiet,.sidebar-link,.icon-button,.filter-chip,.course-card,.path-card,.planner-day,.planner-month-controls button,.planner-task-delete,.subtle-icon-button{
+ transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .22s ease,transform .22s ease;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(36,77,120,.35);outline-offset:3px}
+.button-primary:active,.button-secondary:active,.button-quiet:active{transform:translateY(0) scale(.985)}
+.sidebar-link:hover,.icon-button:hover:not(:disabled),.subtle-icon-button:hover,.planner-task-delete:hover{transform:translateY(-1px)}
+.course-card:hover{transform:translateY(-4px)}
+@media(hover:none){.button-primary:hover,.button-secondary:hover,.course-card:hover,.sidebar-link:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
