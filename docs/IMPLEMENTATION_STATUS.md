@@ -2,20 +2,21 @@
 
 This project implements SparkIIT Project 2: Online Learning Management System.
 
-## Authentication security
-- JWT access tokens and bcrypt password hashing.
-- Signup requires Cloudflare Turnstile CAPTCHA and a 6-digit email OTP before the user record is created.
-- Login requires CAPTCHA, password verification and a second email OTP before a JWT is issued.
-- OTPs are hashed at rest, expire after 10 minutes, have a 60-second resend cooldown and a five-attempt limit.
-- Email is sent through Resend. Configure `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` and `MAIL_FROM` in the backend environment.
-- Do not use production authentication until those values are configured and a live email/CAPTCHA test succeeds.
+## Authentication
+- Registration creates an active student account immediately after validating name, email and password.
+- Login uses email and password; passwords are verified against bcrypt hashes.
+- Successful registration/login returns a signed JWT access token.
+- Authenticated profile and password-management endpoints remain available.
+- API authentication routes retain rate limiting.
+- Email OTP, Resend, Nodemailer and Cloudflare Turnstile are not part of the current authentication flow. No mail provider or CAPTCHA keys are required.
+- Email ownership is not verified in this simplified flow; add an email-verification process before relying on verified email addresses for sensitive account recovery.
 
 ## Existing LMS modules
 See the application routes and API route modules for course catalogue, enrollment, lesson progress, instructor course authoring, quizzes, assignments, grading, administration, reports and certificates.
 
 ## Local setup
 1. Install root and server dependencies with `npm install` in each directory.
-2. Copy `server/.env.example` to `server/.env` and configure MongoDB, JWT, Turnstile and Resend.
+2. Copy `server/.env.example` to `server/.env` and configure MongoDB and a long random JWT secret.
 3. Set `VITE_API_URL=http://localhost:5000/api` in the frontend environment.
 4. Run the API from `server` using `npm run dev`; run the frontend from the repository root using `npm run dev`.
 5. Run frontend tests/build at the root and backend tests in `server`.
