@@ -686,3 +686,75 @@ table thead{background:#f1f3ee}
  .stats-grid{grid-template-columns:minmax(0,1fr)}
  .app-topbar{gap:6px}
 }
+
+
+/* =========================================================
+   EDUSPHERE — WARM WHEAT + FOREST GREEN / DEEP NAVY
+   Final direction: warm white canvas, dark component accents.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --ink:#172a2b;
+  --muted:#687775;
+  --line:#e5e5d9;
+  --surface:#fffefa;
+  --canvas:#f7f3e8;
+  --violet:#174b3f;
+  --violet-dark:#10382f;
+  --violet-soft:#e8f0e9;
+  --blue:#183b55;
+  --mint:#176b50;
+  --amber:#95662b;
+  --shadow:0 16px 42px rgba(23,48,43,.09);
+  --radius:18px;
+}
+html,body,#root{background:#f7f3e8;color:#172a2b}
+body,.app-shell,.app-main,.page-content,.public-page,.auth-page{background-color:#f7f3e8;color:#172a2b}
+.public-page{background:linear-gradient(180deg,#fffefa 0%,#f7f3e8 72%,#fffefa 100%)}
+.auth-page{background:radial-gradient(ellipse at 50% 0%,rgba(24,59,85,.08),transparent 44%),#f7f3e8}
+.app-sidebar{background:linear-gradient(180deg,#123d34 0%,#102f35 100%);border-right:1px solid #254b45;color:#f5f4eb;box-shadow:5px 0 28px rgba(14,43,39,.12)}
+.app-sidebar .brand-copy strong,.app-sidebar .brand-copy small{color:#f7f5eb}
+.app-sidebar .brand-mark{background:linear-gradient(145deg,#2c705b,#183f55);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.sidebar-label{color:#a9c2b7}
+.sidebar-link{color:#d7e4dc}
+.sidebar-link svg{color:#a9c5b9}
+.sidebar-link:hover{background:rgba(255,255,255,.09);color:#fff}
+.sidebar-link.active{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 3px 0 #9ac7a9}
+.sidebar-link.active svg{color:#b8dfc3}
+.sidebar-bottom .sidebar-version{color:#9bb5aa}
+.help-card{background:linear-gradient(145deg,#183f55,#12372f);border:1px solid rgba(225,240,231,.18);color:#f7f5eb}
+.help-card strong,.help-card p{color:#f7f5eb}
+.help-card a{color:#c3e3cf}
+.help-card-icon{background:rgba(255,255,255,.12);color:#d2ead8}
+.app-topbar,.public-header,.cinematic-header{background:rgba(255,254,250,.96);border-color:#e5e5d9;color:#172a2b}
+.glass-panel,.dashboard-feature,.side-panel,.stat-card,.course-card,.report-card,
+.table-wrap,.content-panel,.settings-card,.catalogue-toolbar,.auth-card{
+ background:#fffefa;color:#172a2b;border-color:#e5e5d9;
+}
+.auth-card{box-shadow:0 24px 64px rgba(24,59,53,.11)}
+.brand-mark,.button-primary{background:linear-gradient(135deg,#174b3f,#183b55);color:#fff}
+.button-primary{box-shadow:0 8px 20px rgba(20,66,57,.2)}
+.button-primary:hover{background:linear-gradient(135deg,#10382f,#102e47);color:#fff}
+.button-secondary{background:#fffefa;border-color:#d8e1d9;color:#174b3f}
+.button-secondary:hover,.button-quiet:hover{background:#eaf1eb;color:#10382f;border-color:#b8cfc0}
+.button-quiet{color:#365c53}
+.text-action,.inline-link,.auth-switch a,.help-card a{color:#183b55}
+.eyebrow,.hero-copy h1 span,.cinematic-copy h1 span{color:#176b50}
+.welcome-row h1,.page-heading h1,.section-heading h2,.side-panel h2,
+.course-card h3,.auth-heading h1{color:#172f3d}
+.tag-violet,.catalogue-count,.filter-chip.selected{background:#e7efe8;color:#174b3f}
+.tag-blue,.stat-icon.tone-blue,.avatar,.preview-avatar{background:#e8eef1;color:#183b55}
+.tag-mint,.stat-icon.tone-mint{background:#e6f0e8;color:#176b50}
+.tag-amber,.stat-icon.tone-amber{background:#f6eedf;color:#95662b}
+.global-search,.form-field>div,.plain-field,.form-field textarea{background:#fffefa;border-color:#dce3dc;color:#172a2b}
+.form-field>div:focus-within,.plain-field:focus,.form-field textarea:focus{border-color:#4d806f;box-shadow:0 0 0 3px rgba(23,75,63,.12)}
+.progress-track{background:#e8e8de}
+.progress-track span,.preview-progress span{background:linear-gradient(90deg,#174b3f,#183b55)}
+.continue-art{background:linear-gradient(140deg,#183b55,#174b3f);filter:none}
+.streak-pill{background:#f6eedf;border-color:#eadfc9;color:#95662b}
+table thead{background:#edf1eb}
+table th,table td{border-color:#e5e5d9;color:#344b4a}
+:focus-visible{outline-color:rgba(24,59,85,.48)}
+@media(max-width:900px){
+ .app-sidebar{background:linear-gradient(180deg,#123d34 0%,#102f35 100%)}
+}
