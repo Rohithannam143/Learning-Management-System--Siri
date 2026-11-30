@@ -570,3 +570,119 @@ table{border-collapse:separate;border-spacing:0}
 @media (prefers-reduced-motion:reduce){
   .app-sidebar{transition:none}
 }
+
+
+/* =========================================================
+   EDUSPHERE FINAL PALETTE + FLUID SCREEN-FIT OVERRIDES
+   Warm white canvas, deep sky-blue / forest-green surfaces.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --ink:#172536;
+  --muted:#5c6c7d;
+  --line:#e4e7df;
+  --surface:#fffefa;
+  --canvas:#faf9f4;
+  --violet:#174d75;
+  --violet-dark:#103c5d;
+  --violet-soft:#e8f1f6;
+  --blue:#174d75;
+  --mint:#176b50;
+  --amber:#986321;
+  --shadow:0 14px 38px rgba(22,48,62,.08);
+  --radius:18px;
+}
+html,body,#root{width:100%;min-height:100%;background:#faf9f4;color:#172536}
+body{margin:0;overflow-x:hidden;background:#faf9f4;color:#172536}
+.app-shell,.app-main,.page-content,.public-page,.auth-page{background-color:#faf9f4;color:#172536}
+.app-sidebar,.app-topbar,.public-header,.cinematic-header,.auth-card,
+.glass-panel,.dashboard-feature,.side-panel,.stat-card,.course-card,
+.report-card,.table-wrap,.content-panel,.settings-card,.catalogue-toolbar{
+ background:#fffefa;color:#172536;border-color:#e4e7df;
+}
+.app-sidebar{box-shadow:4px 0 22px rgba(22,48,62,.035)}
+.app-topbar{background:rgba(255,254,250,.96);border-bottom-color:#e4e7df}
+.page-content{width:100%;max-width:none;margin:0;padding:clamp(18px,2.6vw,38px) clamp(14px,2.8vw,44px) 56px}
+.app-main{min-width:0;width:calc(100% - 258px);max-width:none}
+.app-shell{width:100%;max-width:100%;overflow-x:clip}
+.app-topbar{width:100%;min-width:0}
+.dashboard-page,.catalogue-page,.course-editor,.page-content>*,.report-grid,
+.form-grid,.form-row,.stats-grid,.course-grid,.catalogue-grid{min-width:0;max-width:100%}
+.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.course-grid,.catalogue-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.course-card,.stat-card,.dashboard-feature,.side-panel,.settings-card,.content-panel{min-width:0;max-width:100%}
+.course-card-body,.course-card-heading,.course-meta,.page-heading,.welcome-row,.section-heading{min-width:0;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+.table-responsive,.table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.public-page{background:linear-gradient(180deg,#fffefa 0%,#faf9f4 70%,#fff 100%)}
+.auth-page{background:radial-gradient(ellipse at 50% 0%,rgba(23,77,117,.07),transparent 44%),#faf9f4}
+.auth-card{border:1px solid #e4e7df;box-shadow:0 22px 60px rgba(22,48,62,.09)}
+.brand-mark,.button-primary{background:linear-gradient(135deg,#1c5b85,#123f62);color:#fff}
+.button-primary{box-shadow:0 7px 18px rgba(23,77,117,.18)}
+.button-primary:hover{background:linear-gradient(135deg,#164b70,#0e3553);color:#fff}
+.button-secondary{background:#fffefa;border-color:#d8e1e3;color:#174d75}
+.button-secondary:hover,.button-quiet:hover{background:#eaf2f4;color:#103c5d}
+.button-quiet{color:#365367}
+.text-action,.inline-link,.auth-switch a,.help-card a{color:#174d75}
+.eyebrow,.hero-copy h1 span,.cinematic-copy h1 span{color:#176b50}
+.tag-violet,.catalogue-count,.filter-chip.selected,.sidebar-link.active{background:#e8f1f6;color:#174d75}
+.tag-blue,.stat-icon.tone-blue{background:#e8f1f6;color:#174d75}
+.tag-mint,.stat-icon.tone-mint{background:#e8f3ec;color:#176b50}
+.tag-amber,.stat-icon.tone-amber{background:#f7efdf;color:#986321}
+.app-sidebar{border-right:1px solid #e4e7df}
+.sidebar-link{color:#526477}
+.sidebar-link:hover{background:#edf3f4;color:#103c5d}
+.sidebar-link.active{box-shadow:inset 3px 0 #176b50;background:#e8f1f6;color:#103c5d}
+.sidebar-link.active svg{color:#176b50}
+.help-card{background:linear-gradient(145deg,#f0f5f3,#eaf1f4);border-color:#dce6e3}
+.help-card strong,.profile-copy strong,.welcome-row h1,.page-heading h1,
+.section-heading h2,.side-panel h2,.course-card h3{color:#172536}
+.global-search{background:#fffefa;border-color:#e1e5df}
+.global-search input,.form-field input:not(.plain-field),.plain-field,
+.form-field textarea{color:#172536}
+.form-field>div,.plain-field,.form-field textarea{background:#fffefa;border-color:#dce2df}
+.form-field>div:focus-within,.plain-field:focus,.form-field textarea:focus{border-color:#3b7896;box-shadow:0 0 0 3px rgba(23,77,117,.11)}
+.avatar,.preview-avatar,.otp-icon{background:#e8f1f6;color:#174d75}
+.progress-track{background:#e7e9e3}
+.progress-track span,.preview-progress span{background:linear-gradient(90deg,#174d75,#176b50)}
+.continue-art{background:linear-gradient(140deg,#174d75,#176b50);filter:none}
+.planner-filter button.active{background:#174d75;color:#fff}
+.planner-day.selected,.planner-day.today span{background:#e8f1f6;color:#174d75;border-color:#3b7896}
+.planner-day i.has-open,.planner-calendar-legend i.has-open{background:#174d75}
+.planner-day i.all-done,.planner-calendar-legend i.all-done{background:#176b50}
+.planner-task-check,.planner-empty,.planner-storage-note svg{color:#176b50}
+.planner-count{background:#e8f3ec;color:#176b50}
+.streak-pill{background:#f7efdf;border-color:#eadfc9;color:#986321}
+.table-responsive,.table-wrap{border-color:#e4e7df;background:#fffefa}
+table th,table td{border-color:#e4e7df;color:#344457}
+table thead{background:#f1f3ee}
+:focus-visible{outline-color:rgba(23,77,117,.42)}
+@media(min-width:901px) and (max-width:1200px){
+ .app-sidebar{width:238px}
+ .app-main{width:calc(100% - 238px);margin-left:238px}
+}
+@media(min-width:1201px) and (max-width:1599px){
+ .app-sidebar{width:258px}
+ .app-main{width:calc(100% - 258px);margin-left:258px}
+}
+@media(min-width:1600px){
+ .app-sidebar{width:276px}
+ .app-main{width:calc(100% - 276px);margin-left:276px}
+}
+@media(max-width:900px){
+ .app-sidebar{width:min(300px,86vw)}
+ .app-main{width:100%;margin-left:0}
+}
+@media(max-width:640px){
+ .page-content{width:100%;max-width:100%;padding-inline:14px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .course-grid,.catalogue-grid{grid-template-columns:minmax(0,1fr)}
+ .app-topbar{padding-inline:12px}
+ .global-search{min-width:0}
+ .page-heading,.welcome-row,.section-heading{width:100%}
+ .dashboard-feature,.side-panel,.stat-card,.course-card{width:100%}
+}
+@media(max-width:360px){
+ .stats-grid{grid-template-columns:minmax(0,1fr)}
+ .app-topbar{gap:6px}
+}
