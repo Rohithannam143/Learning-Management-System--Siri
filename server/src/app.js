@@ -13,6 +13,8 @@ import quizRoutes from "./routes/quizzes.js";
 import {notFound,errorHandler} from "./middleware/errors.js";
 
 const app=express();
+// Render runs Express behind one trusted reverse proxy; this preserves client IPs for rate limiting.
+app.set("trust proxy",1);
 app.disable("x-powered-by");
 app.use(helmet());
 app.use(cors({origin:(process.env.CLIENT_URL||"http://localhost:5173").split(",").map(v=>v.trim()),credentials:true}));
