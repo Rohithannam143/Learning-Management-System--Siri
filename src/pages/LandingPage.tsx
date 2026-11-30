@@ -1,5 +1,5 @@
 import {useEffect,useState} from "react";
-import {ArrowDown,ArrowRight,BookOpen,ChevronLeft,ChevronRight,Code2,Database,GraduationCap,Layers3,Play,ShieldCheck,Sparkles} from "lucide-react";
+import {ArrowDown,ArrowRight,BookOpen,ChevronLeft,ChevronRight,Code2,Database,GraduationCap,Layers3,Play,ShieldCheck} from "lucide-react";
 import {Link} from "react-router-dom";
 import Brand from "../components/Brand";
 import {courses} from "../data/courses";
