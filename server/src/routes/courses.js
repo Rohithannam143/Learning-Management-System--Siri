@@ -6,12 +6,13 @@ import {authenticate,authorize} from "../middleware/auth.js";
 import {asyncHandler} from "../utils/asyncHandler.js";
 
 const router=Router();
+// EduSphere is free-only: reject price/payment fields instead of silently accepting them.
 const courseInput=z.object({
  title:z.string().trim().min(4).max(120),subtitle:z.string().max(180).optional(),
  description:z.string().min(20),category:z.string().min(2),level:z.enum(["Beginner","Intermediate","Advanced"]).optional(),
- thumbnailUrl:z.string().url().or(z.literal("")).optional(),price:z.number().min(0).optional(),
+ thumbnailUrl:z.string().url().or(z.literal("")).optional(),
  tags:z.array(z.string()).optional()
-});
+}).strict();
 const slugify=value=>value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
 router.get("/",asyncHandler(async(req,res)=>{
@@ -34,16 +35,17 @@ router.get("/:id",asyncHandler(async(req,res)=>{
 }));
 router.post("/",authenticate,authorize("instructor","admin"),asyncHandler(async(req,res)=>{
  const parsed=courseInput.safeParse(req.body);
- if(!parsed.success)return res.status(400).json({message:"Invalid course details",errors:parsed.error.flatten().fieldErrors});
+ if(!parsed.success)return res.status(400).json({message:"Invalid course details. EduSphere supports free courses only.",errors:parsed.error.flatten().fieldErrors});
  const base=slugify(parsed.data.title),slug=base+"-"+Date.now().toString(36);
  const course=await Course.create({...parsed.data,slug,instructor:req.user.id,status:"draft"});
  res.status(201).json({course});
 }));
 router.patch("/:id",authenticate,authorize("instructor","admin"),asyncHandler(async(req,res)=>{
+ if("price" in req.body||"payment" in req.body)return res.status(400).json({message:"EduSphere supports free courses only; pricing and payment fields are not allowed"});
  const course=await Course.findById(req.params.id);
  if(!course)return res.status(404).json({message:"Course not found"});
  if(req.user.role!=="admin"&&String(course.instructor)!==req.user.id)return res.status(403).json({message:"You can only edit your own courses"});
- const allowed=["title","subtitle","description","category","level","thumbnailUrl","price","tags"];
+ const allowed=["title","subtitle","description","category","level","thumbnailUrl","tags"];
  for(const key of allowed)if(req.body[key]!==undefined)course[key]=req.body[key];
  await course.save();res.json({course});
 }));
@@ -64,11 +66,10 @@ router.get("/:id/enrollment",authenticate,asyncHandler(async(req,res)=>{
  const enrollment=await Enrollment.findOne({course:req.params.id,student:req.user.id});
  res.json({enrolled:Boolean(enrollment),enrollment});
 }));
-
 router.post("/:id/lessons",authenticate,authorize("instructor","admin"),asyncHandler(async(req,res)=>{
  const course=await Course.findById(req.params.id);if(!course)return res.status(404).json({message:"Course not found"});
  if(req.user.role!=="admin"&&String(course.instructor)!==req.user.id)return res.status(403).json({message:"Not your course"});
- const parsed=z.object({title:z.string().min(2).max(140),description:z.string().max(2000).optional(),videoUrl:z.string().url().or(z.literal("")).optional(),durationMinutes:z.number().min(0).max(1000).optional(),isPreview:z.boolean().optional()}).safeParse(req.body);
+ const parsed=z.object({title:z.string().min(2).max(140),description:z.string().max(2000).optional(),videoUrl:z.string().url().or(z.literal("")).optional(),durationMinutes:z.number().min(0).max(1000).optional(),isPreview:z.boolean().optional()}).strict().safeParse(req.body);
  if(!parsed.success)return res.status(400).json({message:"Invalid lesson details",errors:parsed.error.flatten().fieldErrors});
  course.lessons.push({...parsed.data,order:course.lessons.length+1});await course.save();
  res.status(201).json({lessons:course.lessons});
