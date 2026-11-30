@@ -20,7 +20,6 @@ const courseSchema=new mongoose.Schema({
  instructor:{type:mongoose.Schema.Types.ObjectId,ref:"User",required:true,index:true},
  lessons:[lessonSchema],
  status:{type:String,enum:["draft","published","archived"],default:"draft",index:true},
- price:{type:Number,default:0,min:0},
  tags:[String]
 },{timestamps:true});
 
